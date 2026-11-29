@@ -1,6 +1,8 @@
 page.cal.p20 = [ // Calendar items
     // ["2027.2.1", "Classes Begin"],
     ["2027.2.1", "Video Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/scatter@post=handouts"}}],
+    ["2027.2.3", "Lab: Rolling Ball", {attr: {"data-feed": "p20/kin/displ@post=handouts"}}],
+    ["2027.2.9", "Position & Displacement (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
     // ["2027.2.16", "Kinematics Quiz [Tentative]", {class: "Bold"}],
     ["2027.6.17", "Exam Week Begins"],
 ];
@@ -33,8 +35,8 @@ _({page: "rev", icon:"review", icon:"review", title: "Chapter Review", data: {ca
 { // Kin
 _ = d => home.item("p20/kin", d);
 _({page: "scatter", title: "Scatter Plots & Slope", data: {s: "2027.2.1", cal: "2027.2.2", a: "2027.2.3"}});
-_({page: "displ", title: "Position & Displacement", data: {s: "2027.2.3", a: "2027.2.8"}});
-_({page: "algebra", title: "Algebra", data: {s: "2027.2.9", a: "2027.2.10"}});
+_({page: "displ", title: "Position & Displacement", data: {s: "2027.2.8", a: "2027.2.10"}});
+// _({page: "algebra", title: "Algebra", data: {s: "2027.2.9", a: "2027.2.10"}});
 // _({page: "vel", title: "Velocity & Speed"});
 // _({page: "graph", title: "Motion Graphs"});
 // _({page: "acc", title: "Acceleration"});

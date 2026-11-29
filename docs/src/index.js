@@ -382,9 +382,9 @@ page.onload = (id, args) => {
         e = $(e);
         let h = e.attr("data-text-ref");
         for (let k in text_ref) h = h.replace(k, text_ref[k]);
-        if (e.hasClass("NoSpan")) {
+        if (e.hasClass("NoSpan")) 
             e.addClass("Ital PrintOnly NoBold Center").html(`[${h}]`);
-        }
+        
         else $("<span>").addClass("Ital PrintOnly NoBold").css({float: "right"}).html(`[${h}]`).appendTo(e);
     }
 
@@ -829,7 +829,7 @@ $(() => {
     let w = $(window).on("popstate", () => home.go(location.hash.substring(1)));
     w.on("resize", page.metrics).on("touchstart", swipe.event).on("touchend", swipe.event);
     w.on("beforeprint", () => {
-        $("body").addClass("Print");
+        $("body").addClass("Print").css("margin-top", "");
         $("#Top, .NoPrint").remove();
         $("main").css("max-width", "100vw");
     }).on("afterprint", () => location.reload());

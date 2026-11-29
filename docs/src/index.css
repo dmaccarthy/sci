@@ -280,6 +280,7 @@ table.Five td {width: 20%}
 table.Six td {width: 16.667%}
 table.TD6 td {min-width: 6em}
 table.TD8 td {min-width: 8em}
+table.TD10 td {min-width: 10em}
 
 div.Message {
     font-weight: bold;

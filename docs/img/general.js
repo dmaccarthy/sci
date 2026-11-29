@@ -35,4 +35,11 @@ molecule: sel => {
     svg.$.on("click", () => svg.$.find(".Toggle").fadeToggle())
 },
 
+grid: (sel, args) => {
+    let svg = new SVG2(sel, {scale: 28, margin: 2, grid: 0, lrbt: [-20, 20, -2, 2]});
+    svg.grid([-20, 20, 1], [-2, 2, 1], 1);
+    // let x = svg.$.find("g.Grid line");
+    $(svg.$.find("g.Grid line.Axis")[0]).removeClass("Axis").css({stroke: "", "stroke-width": ""});
+},
+
 };
