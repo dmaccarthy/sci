@@ -89,7 +89,7 @@ page({svg2: [
 ]});
 
 page.run(() => {
-    page.show_post("slides");
+    if (!page.current()[1].post) page.show_post("slides");
 });
 
 </script>
