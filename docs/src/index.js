@@ -464,10 +464,12 @@ page.calendar = e => {
 
     let crse = e.attr("data-cal");
     let cal = [];
+    let i = 0;
     for (let item of page.cal[crse]) { // Non-lesson items
         let a = [...item];
         if (a.length == 2) a.push({});
         a[0] = new Date(a[0]);
+        a.push(i++);
         cal.push(a);
     }
     for (let item of home._seq) if (item.split("/")[0] == crse) { // Lessons
@@ -475,14 +477,15 @@ page.calendar = e => {
         let data = node.data;
         let t = data ? (data.cal ? data.cal : data.s) : null;
         if (t && data.cal != false) {
-            let a = [new Date(t), node.title, {f: "./#" + item}];
+            let a = [new Date(t), node.title, {f: "./#" + item}, i++];
             if (node.data) Object.assign(a[2], node.data);
             cal.push(a);
         }
     }
     cal.sort((a, b) => {
-        a = a[0]; b = b[0];
-        return a == b ? 0 : (a < b ? -1 : 1);
+        let a0 = a[0];
+        let b0 = b[0];
+        return a0.getTime() == b0.getTime() ? (a[3] < b[3] ? -1 : 1) : (a0 < b0 ? -1 : 1);
     });
 
     // Create the table
@@ -492,7 +495,6 @@ page.calendar = e => {
     tr.append($("<th>").html("Description"));
     tbl = $("<tbody>").appendTo(tbl);
 
-    // let old = x => new Date(x[0]) <= new Date();
     let old = x => (new Date(x[0]) - new Date())/3600000 < -18;
     let show = teacher() ? x => 1 : x => new Date(x[0]) < new Date("9000");
     let date = d => {
