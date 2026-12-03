@@ -14,7 +14,7 @@ bike: (sel) => {
     let g = svg.group("mono", 16);
     g.ticks({x: [-6, 8.1, 1], y: -1, size: [0.3, 0.8]});
     g.ticks({x: [-6, 8.1, 2], y: -1, label: 0});
-    g.group("arrow").arrow({tail: [-5, -0.45], tip: [7, -0.45]}, {tail: "8"});
+    g.arrow({tail: [-5, -0.45], tip: [7, -0.45]}, {tail: "8"}).css("arrow");
     g.text("m", [8.7, -1, "top"]);
 },
 
@@ -34,7 +34,7 @@ soccer: (sel) => {
     g = svg.group("arrow");
     g.arrow({tail: [-4, -2], tip: [-1.5, 2]}, {tail: "8"});
     g.arrow({tip: [3, 0], tail: [-1.5, 2]}, {tail: "8"});
-    let r = g.group("#0065fe").arrow({tail: [-4, -2], tip: [3, 0]}, {tail: "8"}).$;
+    let r = g.arrow({tail: [-4, -2], tip: [3, 0]}, {tail: "8"}).css("#0065fe").$;
     svg.$.on("click", () => {r.fadeToggle()});
 },
 

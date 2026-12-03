@@ -36,9 +36,9 @@ _({page: "rev", icon:"review", icon:"review", title: "Chapter Review", data: {ca
 _ = d => home.item("p20/kin", d);
 _({page: "scatter", title: "Scatter Plots & Slope", data: {s: "2027.2.1", cal: "2027.2.2", a: "2027.2.3"}});
 _({page: "displ", title: "Position & Displacement", data: {s: "2027.2.8", a: "2027.2.10"}});
-// _({page: "algebra", title: "Algebra", data: {s: "2027.2.9", a: "2027.2.10"}});
+_({page: "algebra", title: "Algebra", data: {s: "2027.2.9", a: "2027.2.10"}});
 // _({page: "vel", title: "Velocity & Speed"});
-// _({page: "graph", title: "Motion Graphs"});
+_({page: "graph", title: "Motion Graphs"});
 // _({page: "acc", title: "Acceleration"});
 // _({page: "uam", title: "Uniform Accelerated Motion"});
 _({page: "rev", icon:"review", title: "Chapter Review", data: {cal: false}});

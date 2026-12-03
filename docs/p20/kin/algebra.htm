@@ -38,15 +38,8 @@
     </ol>
 </li>
 
-<li>You learned in Science 10 that kinetic energy can be calculated using the formula:
-    <p class="TeX">E_k = \frac{1}{2}mv^2</p>
-    <p>where <span class="TeX">m</span> is the mass in kilograms and <span class="TeX">v</span> is the speed in m/s.</p>
-    <ol type="a">
-        <li>Calculate the speed of a 65.0-kilogram cyclist who has 8000 joules of kinetic energy. Show all steps!</li>
-        <li>Check your answer by substituting your answer into the <em>original</em> equation to verify that the left and right sides are equal.</li>
-    </ol>
-    </li>
-<p class="Answer">Solution is shown in the lesson notes.</p>
+
+<!-- <p class="Answer">Solution is shown in the lesson notes.</p> -->
 
 </ol>
 </section>
@@ -57,7 +50,7 @@
 <h1 id="Title">Algebra</h1>
 </section>
 
-<section class="Slide"><h3>Equations</h3>
+<section class="Slide">
 <p data-cue="none">In Physics, <em class="Defn">relationships</em> between variables are often described by an equation.</p>
 <ul><li>You saw many relationships in Science 10:</li></ul>
 <p data-cue="prev" class="TeX">E_k = \frac{1}{2}mv^2</p>
@@ -65,10 +58,12 @@
 <p class="TeX">Q = mc\Delta T</p>
 <ul>
     <li>When solving problems in Physics, you will often need to use <em class="Defn">algebra</em> to <em>re-arrange</em> an equation to <em class="Defn">isolate</em> the variable that you are trying to solve for.</li>
+    <li>The basic principle of algebra is that you can perform any mathematical operation to an equation, <em>as long as you do the same to both sides of the equation</em>.</li>
+    <li>To isolate a variable, <em>cancel</em> all operations being done to that variable by performing the <em class="Defn">inverse</em> operation.</li>
 </ul>
 </section>
 
-<section class="Slide"><h3>Algebra</h3>
+<!-- <section class="Slide"><h3>Algebra</h3>
 <p data-cue="none">The basic principle of algebra is that you can perform any mathematical operation to an equation, <em>as long as you do the same to both sides of the equation</em>.</p>
 <p class="TeX">E_k = \frac{1}{2}mv^2</p>
 <ul>
@@ -96,32 +91,95 @@
     <li>Perform your calculations with several extra digits to avoid <em class="Red">rounding errors</em>.</li>
 
 </ul>
-</section>
+</section> -->
 </section>
 
 <section class="Post" data-show="1" data-answers="1" data-action="practice">
 <ol>
 
-<li>
-    <p>You learned in Science 10 that acceleration is defined as:</p>
-    <p class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
-    <p>Find the final velocity <span class="NoWrap">(<span class="TeX">\va{v}_f</span>)</span> of an object that has an initial velocity of <span class="TeX">\va{v}_i</span> = +15.0 m/s and then accelerates at <span class="TeX">\va{a}</span> = <span class="NoWrap">–9.81 m/s<sup>2</sup></span> for <span class="TeX">\Delta t</span> = 2.50 s. Show all steps and check your answer!</p>
+<li>You learned in Science 10 that kinetic energy (in joules) can be calculated using the formula:
+<p class="TeX">E_k = \frac{1}{2}mv^2</p>
+<p data-cue="none">where <span class="TeX">m</span> is the mass in kilograms and <span class="TeX">v</span> is the speed in m/s.</p>
+<ol type="a">
+    <li>Use <em class="Defn">algebra</em> to rearrange the formula to <em>isolate</em> the speed. Show all steps!</li>
+    <div class="Answer">
+    <p>Since we are trying to isolate <span class="TeX">v</span>, we need to <em>cancel</em> all of the operations involving <span class="TeX">v</span>: squaring, multiplication by <span class="TeX">\frac{1}{2}</span>, and multiplication by <span class="TeX">m</span>.</p>
+    <p>We can “cancel” an operation by performing its <em class="Defn">inverse</em>: addition cancels subtraction, division cancels multiplication, square rooting cancels squaring.</p>
+    <p>When there is more than one operation to cancel, use <em>reverse</em> order of operations</em>.</p>
+    <p>To cancel multiplication by a fraction, multiply by its reciprocal:</p>
+    <p class="TeX">E_k = \frac{1}{2}mv^2</p>
+    <p class="TeX">{\color{blue}{2}}E_k = \bcancel{\color{blue}{2}}\cdot\frac{1}{\bcancel{2}}mv^2</p>
+    <p>Rewrite the equation without the operations that cancel:</p>
+    <p class="TeX">2E_k = mv^2</p>
+    <p>Now perform the inverse of the next operation you want to cancel, then simplify:</p>
+    <p class="TeX">\frac{2E_k}{\color{blue}{m}} = \frac{\bcancel{m}v^2}{\bcancel{\color{blue}{m}}}</p>
+    <p class="TeX">\frac{2E_k}{m} = v^2</p>
+    <p>Since multiplication and division have <em>equal</em> precedence, we could have performed these two steps together by multiplying by <span class="TeX">\frac{2}{m}</span>.</p>
+    <p>Continue performing inverse operations and then simplifying until the variable you are solving for has been isolated:</p>
+    <p class="TeX">\color{blue}{\sqrt{\color{red}\frac{2E_k}{m}} = \sqrt{\color{red}v^2}}</p>
+    <p class="TeX">\sqrt{\frac{2E_k}{m}} = v</p>
+    </div>
+
+    <li>Use your rearranged formula to calculate the speed of a 65.0-kilogram cyclist who has 8000 joules of kinetic energy. Include units and round your answer to three significant digits.</li>
+    <div class="Answer">
+        <p class="TeX">v = \rm \sqrt{\frac{2\cdot 8000\ J}{65.0\ kg}} = 15.68929\ m/s \approx 15.7\ m/s</p>
+        <p>Using standard SI units will ensure that your answer will be in standard SI units.</p>
+        <p>If you need to use your answer to make additional calculations, use the <em>unrounded</em> answer to avoid introducing rounding errors.</p>
+    </div>
+
+    <li>Check your answer by substituting your answer into the <em>original</em> equation to verify that the left and right sides are equal.</li>
+    <div class="Answer">
+        <p class="TeX">{\rm LHS} = E_k = \rm 8000\ J</p>
+        <p class="TeX">{\rm RHS} = \frac{1}{2}mv^2 = \rm{\frac{1}{2}(65.0\ kg)(15.68929\ m/s)^2 = 8000\ J}</p>
+    </div>
+
+    <li>Equations with a single unknown can also be solved graphically rather than by using algebra. Using a graphing calculator or app, enter the left side and the right side of the equation as two separate expressions. Adjust the graph window so you can see the intersection(s) of the two lines or curves. The <span class="NoWrap"><span class="TeX">x</span>-coordinate</span> of the intersection point(s) is the solution(s). Solve for the speed of the cyclist graphically and sketch the graph below.</li>
+    <p class="Center Answer"><iframe class="s16 w24" src="https://www.desmos.com/calculator/yimuk565l7?embed" width="450" height="360" style="border: 1px solid #ccc" frameborder=0></iframe></p>
+
+</ol>
 </li>
-<div class="Answer">
-    <p>Write the original equation and then multiply both sides by <span class="TeX">\Delta t</span>:</p>
-    <p data-cue="prev" class="TeX">\va{a}{\color{#0065fe}\Delta t} = \frac{\va{v}_f - \va{v}_i}{\Delta t}{\color{#0065fe}\Delta t}</p>
-    <p class="TeX">\va{a}\Delta t = \frac{\va{v}_f - \va{v}_i}{\bcancel{\Delta t}}\bcancel{\Delta t}</p>
-    <p>Simplify:</p>
-    <p data-cue="prev" class="TeX">\va{a}\Delta t= \va{v}_f - \va{v}_i</p>
-    <p>Add <span class="TeX">\va{v}_i</span> to both sides:</p>
-    <p data-cue="prev" class="TeX">\va{a}\Delta t \color{#0065fe} + \va{v}_i \color{red} = \va{v}_f - \va{v}_i \color{#0065fe}+ \va{v}_i</p>
-    <p class="TeX">\va{a}\Delta t + \va{v}_i = \va{v}_f - \bcancel{\va{v}_i} + \bcancel{\va{v}_i}</p>
-    <p>Simplify and evaluate:</p>
-    <p data-cue="prev" class="TeX">\va{v}_f = \va{a}\Delta t + \va{v}_i</p>
-    <p class="TeX">\va{v}_f = \rm -9.81\ m/s^2\cdot 2.50\ s + 15.0\ m/s = -9.525\ m/s</p>
-    <p>Check your answer by substituting back into the original equation. If this is the “final answer”, round to the correct number of significant digits:</p>
-    <p class="TeX">\va{v}_f = \rm -9.53\ m/s</p>
-</div>
+
+<li>You learned in Science 10 that acceleration is defined as:
+<p class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
+<ol type="a">
+    <li>Rearrange the equation to isolate the final velocity, <span class="TeX">{\va{v}}_f</span>. Show all steps!</li>
+    <div class="Answer">
+        <p>Write the original equation and then multiply both sides by <span class="TeX">\Delta t</span>:</p>
+        <p data-cue="prev" class="TeX">\va{a}{\color{#0065fe}\Delta t} = \frac{\va{v}_f - \va{v}_i}{\bcancel{\Delta t}}{\color{#0065fe}\bcancel{\Delta t}}</p>
+        <p>Simplify:</p>
+        <p data-cue="prev" class="TeX">\va{a}\Delta t= \va{v}_f - \va{v}_i</p>
+        <p>Add <span class="TeX">\va{v}_i</span> to both sides and simplify:</p>
+        <p data-cue="prev" class="TeX">\va{a}\Delta t \color{#0065fe} + \va{v}_i \color{red} = \va{v}_f - \bcancel{\va{v}_i} \color{#0065fe}+ \bcancel{\va{v}_i}</p>
+        <p class="TeX">\va{a}\Delta t + \va{v}_i = \va{v}_f</p>
+    </div>
+
+    <li>Calculate the final velocity <span class="NoWrap">(<span class="TeX">\va{v}_f</span>)</span> of an object that has an initial velocity of <span class="TeX">\va{v}_i</span> = +15.0 m/s and then accelerates at <span class="TeX">\va{a}</span> = <span class="NoWrap">–9.81</span> m/s<sup>2</sup> for <span class="TeX">\Delta t</span> = 2.50 s. Check your answer! Include proper units and significant digits.</li>
+    <div class="Answer">
+        <p class="TeX">\va{v}_f = \rm -9.81\ m/s^2\cdot 2.50\ s + 15.0\ m/s = -9.525\ m/s \approx -9.53\ m/s</p>
+        <p>Check your answer by substituting back into the original equation.</p>
+        <p class="TeX">{\rm LHS} = \va{a} = \rm -9.81\ m/s^2</p>
+        <p class="TeX">{\rm RHS} = \frac{\va{v}_f - \va{v}_i}{\Delta t} = \rm \frac{(-9.525 - 15.0)\ m/s}{2.50\ s} = -9.81\ m/s^2</p>
+    </div>
+
+    <li>Rearrange the equation to isolate the time, <span class="TeX">\Delta t</span>. Show all steps!</li>
+    <div class="Answer">
+        <p>When the variable you are isolating appears in the denominator of a fraction, you must move it to the other side of the equation!</p>
+        <p data-cue="prev" class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
+        <p>The first step is the same as in the previous rearrangement:</p>
+        <p data-cue="prev" class="TeX">\va{a}\Delta t= \va{v}_f - \va{v}_i</p>
+        <p>Now divide both sides by <span class="TeX">\va{a}</span>:</p>
+        <p data-cue="prev" class="TeX">\frac{\bcancel{\va{a}}\Delta t}{\color{#0065fe}\bcancel{\va{a}}} = \frac{\va{v}_f - \va{v}_i}{\color{#0065fe}\va{a}}</p>
+        <p class="TeX">\Delta t = \frac{\va{v}_f - \va{v}_i}{\va{a}}</p>
+    </div>
+
+    <li>Calculate the time it would take a cyclist to accelerate from an initial velocity of +3.25 m/s to a final velocity of +8.60 m/s at a rate of +1.50 m/s<sup>2</sup>. Check your answer! Include proper units and significant digits.</li>
+    <div class="Answer">
+        <p class="TeX">\Delta t = \rm \frac{(+8.60 - 3.25)\ m/s}{+1.50\ m/s^2} = 3.56667\ s \approx 3.57\ s</p>
+        <p class="TeX">{\rm LHS} = \va{a} = \rm +1.50\ m/s^2</p>
+        <p class="TeX">{\rm RHS} = \frac{\va{v}_f - \va{v}_i}{\Delta t} = \rm \frac{(-8.60 - 3.25)\ m/s}{3.56667\ s} = +1.50\ m/s^2</p>
+    </div>
+</ol>
+</li>
 
 <li>
     <p>When a satellite is orbiting in a circle around a planet, the force of the planet’s gravity acting on the satellite is given by the equation:</p>
@@ -174,7 +232,7 @@
 <div class="Answer">
     <p>Click on one of the curves to show the intersections. Click the points to see the coordinates. The solutions are
         <span class="TeX">x = -3.187</span> and <span class="TeX">x = 1.280</span>.</p>
-    <p class="Center"><iframe class="s16" data-aspect="5/4" data-aspect="45/36" src="https://www.desmos.com/calculator/xqonrguv77?embed" width="450" height="360" style="border: 1px solid #ccc" frameborder=0></iframe></p>
+    <p class="Center"><iframe class="s16 w24" src="https://www.desmos.com/calculator/xqonrguv77?embed" width="450" height="360" style="border: 1px solid #ccc" frameborder=0></iframe></p>
 </div>
 
 <li>

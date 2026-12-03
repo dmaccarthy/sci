@@ -1,15 +1,15 @@
 scripts.cache["p20/kin/img/displ"] = {
 
 RevS10: (sel) => {
-    let svg = SVG2.vec_diag(sel, [[0, 0.1], [-1.8, 0], [0, 0.1], [2.7, 0], [0, 0.1], [-1.5, 0], [0, -0.3]], {shift: [0.6, 0],
-        lrbt: [-1.5, 1.8, -0.3, 0.3], scale: 150, margin: [20, 1, 1, 24], grid: 0.1, label: [0.5, 1]});
-    svg.$.find(".Component, .LabelY, .TickY").remove();
-    let g = svg.$.find("g.Arrow");
-    $([g[0], g[2], g[4], g[6]]).remove();
+    let svg = new SVG2(sel, {lrbt: [-1.6, 1.8, -0.3, 0.3], scale: 150, margin: 2, grid: 0.1});
+    svg.ticks({x: [-1.5, 1.9, 0.5], default: true, label: 1});
+
+    let g = svg.tip_to_tail([[-1.8, 0], [[2.7, 0], [0, 0.07]], [[-1.5, 0], [0, 0.14]]]);
+    SVG2.g(g.shift_by([0.6, 0]).$.find("g.Resultant")).shift_by([0, -0.07]);
+    svg.$.find(".Component, .Zero").remove();
+
     svg.text("km", [1.62, -0.105, "l"]);
-    g = svg.group("serif", 24, "bold", "#0065fe");
-    for (let [letter, x] of [["T", 0], ["L", -1.2], ["F", 0.6], ["S", 1.5]])
-        g.text(letter, [x, -0.05, "t"]);
+    svg.plot([[0, 0], [-1.2, 0], [0.6, 0], [1.5, 0]], "TLFS", true).css("serif", 24, "bold").shift_by([0, -0.24]);
 },
 
 Q1a: (sel) => {
