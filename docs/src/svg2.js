@@ -382,17 +382,6 @@ rect_round(size, r, posn, selector) {
     return rect.attr({rx: r, ry: r});
 }
 
-// rect_round(w, h, r) {
-// /* Rectangle with rounder corners */
-//     let [x, y] = [w/2, h/2];
-//     let g = this.group();
-//     let p = g.path([r - x, -y]);
-//     p.hor(x - r).arc_to([x, r - y], r).ver(y - r).arc_to([x - r, y], r);
-//     p.hor(r - x).arc_to([-x, y - r], r).ver(r - y).arc_to([r - x, -y], r);
-//     p.update();
-//     return g;
-// }
-
 
 /*** Images ***/
 
@@ -863,7 +852,16 @@ ticks_xy(x, y, opt) {
 
 plot(points, size, href, theta) {
 /* Plot a sequence of points as circles, rectangles, images or custom markers */
-    let g = this.group(".Plot", "black@1", "#0065fe");
+    let arr = size instanceof Array;
+    let str = false;
+    if (href == true) { // Plot strings as markers
+        str = true;
+        if (!arr) {
+            size = [...size];
+            arr = true;
+        }
+    }
+    let g = this.group(".Plot", "#0065fe", str ? "none@" : "black@1");
     if (!(points instanceof Array)) {
         let [x, y] = [points.x, points.y];
         if (!(x instanceof Array)) x = [...x];
@@ -871,11 +869,15 @@ plot(points, size, href, theta) {
         else if (!(y instanceof Array)) y = [...y];
         points = zip(x, y);
     }
+    let i = 0;
     for (let pt of points) {
         let gi = g.group().config({theta: theta, shift: pt});
-        if (size instanceof Function) size(gi, href);
-        else if (href) gi.image(href, size);
-        else if (size instanceof Array) gi.rect(size);
+        if (href && href != true) gi.image(href, size);
+        else if (size instanceof Function) size(gi, href);
+        else if (arr) {
+            if (str) gi.text(size[i++]);
+            else gi.rect(size);
+        }
         else gi.circle(size);
     }
     return g;
@@ -905,40 +907,22 @@ error_bar_x(x0, x1, y, dy) {return this.error_bar_y(y, x0, x1, dy, 1)}
 
 /*** Diagrams  ***/
 
-// edot(n, r) {
-// /* Electron dot diagram */
-//     if (!r) r = 1;
-//     let d = 0.25 * r;
-//     let pts = [[-r, d], [-r, -d]];
-//     if (n == -1) n = 2;
-//     else {
-//         pts = [[-r, 0], [0, r], [r, 0], [0, -r], [-r, 0], [0, r], [r, 0], [0, -r]];
-//         if (n > 4) {
-//             for (let i=0;i<n-4;i++) {
-//                 pts[i][1 - i % 2] = d;
-//                 pts[i + 4][1 - i % 2] = -d;
-//             }
-//         }
-//     }
-//     let g = this.group({stroke: "none"});
-//     for (let i=0;i<n;i++) g.circle(0.125 * r, pts[i]);
-//     return g;
-// }
-
 tip_to_tail(vecs, options) {
 /* Draw a 2D "tip-to-tail" vector diagram */
     if (options == null) options = {};
-    let g = this.group(".TipToTail2D");
+    let g = this.group(".TipToTail2D").css(SVG2._style.arrow);
     let pt = new RArray(0, 0);
     let opt = {tail: "7", ...options};
     for (let v of vecs) {
+        let shift = [0, 0];
+        if (v[0] instanceof Array) [v, shift] = v;
         let pt0 = pt;
         let tmp = pt0.plus([v[0], 0]);
         pt = pt.plus(v);
         if (v[0] || v[1]) {
             if (v[0]) g.arrow({tail: pt0, tip: tmp}, opt).css(".Component");
             if (v[1]) g.arrow({tail: tmp, tip: pt}, opt).css(".Component");
-            g.arrow({tail: pt0, tip: pt}, opt);
+            g.arrow({tail: pt0, tip: pt}, opt).shift_by(shift);
         }
     }
     if (vecs.length > 1) {
@@ -949,9 +933,9 @@ tip_to_tail(vecs, options) {
         }
         g.arrow({tail: [0, 0], tip: pt}, opt).$.addClass("Resultant");    
     }
-    g.$.find(".Arrow").css(SVG2._style.arrow);
-    g.$.find(".Resultant").css({fill: "#0065fe"});
-    g.$.find(".Component").css({fill: "yellow"});
+    let arr = g.$.find("g.Arrow");
+    arr.filter(".Resultant").css({fill: "#0065fe"});
+    arr.filter(".Component").css({fill: "yellow"});
     return g;
 }
 
@@ -1314,6 +1298,19 @@ constructor(selector, options) {
 
 
 /*** Static helpers ***/
+
+static gs(...args) {
+    let gr = [];
+    for (let arg of args) {
+        // if (!(arg instanceof SVG2group)) arg = $(arg)[0];
+        gr.push(SVG2.g(arg));
+    }
+    return gr;
+}
+
+static g(arg) {
+    return (arg instanceof SVG2group ? arg : $(arg)[0])._gr;
+}
 
 // static async sleep(t) {await new Promise(r => setTimeout(r, t))}
 static make_URL(url) {return new URL(url, SVG2.url).href}

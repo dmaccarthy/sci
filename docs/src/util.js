@@ -1,5 +1,12 @@
 Array.prototype.item = function(i) {return this[i < 0 ? i + this.length : i]}
 
+Array.prototype.pick = function(...args) {
+    /* Create a new Array from the specified indices */
+    let pick = [];
+    for (let i of args) pick.push(this.item(i));
+    return pick;
+}
+
 function jeval(a) {return JSON.parse(`{"a": ${a}}`).a}
 
 function jeval_frac(s) {
