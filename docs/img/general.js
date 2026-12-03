@@ -42,4 +42,14 @@ grid: (sel, args) => {
     $(svg.$.find("g.Grid line.Axis")[0]).removeClass("Axis").css({stroke: "", "stroke-width": ""});
 },
 
+moon: (sel) => {
+    let svg = new SVG2(sel, {size: [512, 384], lrbt: [0, 7, 0, 12], grid: [0.5, 1], margin: [54, 10, 54, 12]});
+    svg.ticks_xy([0, 7.1, 1], [0, 12.1, 2], {default: true});
+    svg.locus(t => 10 - 1.63/2 * sq(t - 3), [0, 6.5]).css("none", "#0065fe@2");
+    let g = svg.group("sans", 18);
+    g.text("Time / s", [3.5, -1.75, "b"]);
+    g.text("Position / m", [-0.5, 6, "b"], 90);
+},
+
+
 };

@@ -847,6 +847,7 @@ $(() => {
                 else if (key == 's') {for (let i of "34") window.open(`seating.html?b=${i}`)}
                 else if (key == 'p') slideshow();
                 else if (key == 'c') page.copy();
+                else if (key == 'a') $("main .Answer").toggle();
                 else if (key == 't') {
                     let mode = 2 - parseInt(localStorage.getItem("teacher_mode"));
                     localStorage.setItem("teacher_mode", mode);

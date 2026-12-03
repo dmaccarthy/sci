@@ -851,7 +851,7 @@ ticks_xy(x, y, opt) {
 }
 
 plot(points, size, href, theta) {
-/* Plot a sequence of points as circles, rectangles, images or custom markers */
+/* Plot a sequence of points as circles, rectangles, images, text, or custom markers */
     let arr = size instanceof Array;
     let str = false;
     if (href == true) { // Plot strings as markers

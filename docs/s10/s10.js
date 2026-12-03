@@ -24,7 +24,10 @@ page.cal.s10 = [ // Calendar items
     ["2026.11.23", "Lab: The Letter 'e'", {attr: {"data-feed": "s10/bio/bio1/micro@post=handouts"}}],
     ["2026.11.24", "Unit Exam: Physics", {attr: {class: "Bold"}}],
     ["2026.11.26", "Lab: Onion Cells", {attr: {"data-feed": "s10/bio/bio1/org@post=handouts"}}],
+    ["2026.12.7", "Lab: Photosynthesis in Aquatic Plants", {attr: {"data-feed": "s10/bio/bio3/photo@post=handouts"}}],
+    ["2026.12.9", "Lab: Leaf Tissues", {attr: {"data-feed": "s10/bio/bio3/spec@post=handouts"}}],
     ["2026.12.4", "Quiz: Cells & Transport", {attr: {class: "Bold"}}],
+    ["2026.12.17", "Unit Exam: Biology", {attr: {class: "Bold"}}],
     ["2027.1.28", "Final Exam", {attr: {class: "Bold"}}],
 ];
 
@@ -113,11 +116,11 @@ _({page: "act", title: "Active Transport", data: {s: "2026.12.2", a: "2026.12.3"
 { // Plants
 home.item("s10/bio", {page: "bio3", title: "Part 3: #Plant Systems", data: {cal: false}});
 _ = d => home.item("s10/bio/bio3", d);
-_({page: "photo", title: "Photosynthesis & Cellular Respiration", data: {s: "2026.12.2", a: "2026.12.3"}});
-_({page: "spec", title: "Cell Specialization", data: {s: "2026.12.3", a: "2026.12.5"}});
-_({page: "gas", title: "Gas Exchange"});
-_({page: "water", title: "Water Transport"});
-_({page: "sys", title: "Plant Control Systems"});
+_({page: "photo", title: "Photosynthesis & Cellular Respiration", data: {s: "2026.12.3", a: "2026.12.7"}});
+_({page: "spec", title: "Cell Specialization", data: {s: "2026.12.7", a: "2026.12.8"}});
+_({page: "gas", title: "Gas Exchange", data: {s: "2026.12.8", a: "2026.12.9"}});
+_({page: "water", title: "Water Transport", data: {s: "2026.12.8", a: "2026.12.9"}});
+_({page: "sys", title: "Plant Control Systems", data: {s: "2026.12.10", a: "2026.12.11"}});
 }
 
 { // Heat & Climate
