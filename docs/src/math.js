@@ -35,6 +35,8 @@ sum() {
     return s;
 }
 
+mean() {return this.sum() / this.length}
+
 minmax() {
     let min = this[0];
     let max = min;
