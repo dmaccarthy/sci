@@ -1,6 +1,6 @@
 scripts.cache["p20/kin/img/displ"] = {
 
-RevS10: (sel) => {
+RevS10: sel => {
     let svg = new SVG2(sel, {lrbt: [-1.6, 1.8, -0.3, 0.3], scale: 150, margin: 2, grid: 0.1});
     svg.ticks({x: [-1.5, 1.9, 0.5], default: true, label: 1});
 
@@ -9,10 +9,10 @@ RevS10: (sel) => {
     svg.$.find(".Component, .Zero").remove();
 
     svg.text("km", [1.62, -0.105, "l"]);
-    svg.plot([[0, 0], [-1.2, 0], [0.6, 0], [1.5, 0]], "TLFS", true).css("serif", 24, "bold").shift_by([0, -0.24]);
+    svg.plot([[0, 0], [-1.2, 0], [0.6, 0], [1.5, 0]], null, "TLFS").css("serif", 24, "bold").shift_by([0, -0.24]);
 },
 
-Q1a: (sel) => {
+Q1a: sel => {
     let svg = new SVG2(sel, {lrbt: [-5, 5, -1, 1], scale: 50, margin: [8, 8, 2, 8], grid: 0.5});
     svg.ticks({x: [-5, 5.1, 1], default: true});
     svg.arrow({tail: [-4, 0], tip: [3.2, 0]}, {tail: "7"}).css("arrow");
@@ -23,7 +23,7 @@ Q1a: (sel) => {
     svg.mjax("\\Delta\\va{d}", null, [-0.5, 0.55], "red");
 },
 
-Q1b: (sel) => {
+Q1b: sel => {
     let svg = new SVG2(sel, {lrbt: [-5, 5, -1, 1], scale: 50, margin: [8, 8, 2, 8], grid: 0.5});
     svg.ticks({x: [-5, 5.1, 1], default: true});
 
@@ -35,7 +35,7 @@ Q1b: (sel) => {
     svg.mjax("\\Delta\\va{d}", null, [-1.5, 0.8], "#0065fe");
 },
 
-Q2: (sel) => {
+Q2: sel => {
     let svg = new SVG2(sel, {lrbt: [-2, 7, -1, 1], scale: 50, margin: [8, 8, 8, 8], grid: 0.5});
     svg.ticks({x: [-2, 7.1, 1], default: true});
     svg.tip_to_tail([[5, 0], [[-5, 0], [0, 0.25]]]);
@@ -43,8 +43,8 @@ Q2: (sel) => {
     svg.text("km", [7, 1, "tr"], 0, ["sans", 18]);
 },
 
-Q3: (sel) => {
-    let svg = new SVG2(sel, {lrbt: [-2, 6, -1, 7], scale: 50, margin: [8, 8, 8, 8], grid: 0.5});
+Q3: sel => {
+    let svg = new SVG2(sel, {lrbt: [-2, 6, -1, 7], scale: 50, margin: 8, grid: 0.5});
     svg.ticks_xy([-2, 6.1, 1], [-1, 7.1, 1], {default: true});
     svg.tip_to_tail([[0, 6], [5, 0]]);
     svg.$.find(".Component, .Zero").remove();

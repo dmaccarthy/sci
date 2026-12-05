@@ -1,12 +1,12 @@
-<section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Review</h3><div class="Collapse">
+<section class="Post" data-show="1" data-answers="1" data-action="review">
+<h3>Review</h3>
 <ol><li>Solve for all missing sides and angles in each of these right-angle triangles. Show all calculations.
-    <p class="Center"><svg class="s24" data-svg2="p20/vec2d/img/trig.js#pretest"></svg></p>
+    <p class="Center"><svg class="s24" id="Pretest"></svg></p>
 </li></ol>
-</div></section>
+</section>
 
 <section class="Post" data-action="slides">
-<h3>Lesson Notes</h3><div class="Collapse">
+<h3>Lesson Notes</h3>
 
 <section class="Slide Center">
 <h1 id="Title">Trigonometry</h1>
@@ -15,7 +15,7 @@
 <section class="Slide"><h3>Right Angle Triangles</h3>
 <p>Triangles with the same <em>shape</em> but different size are called <em class="Defn">similar</em>.</p>
 <p class="Center"><a href="https://www.desmos.com/geometry/wsyah5pxnp" target="Des1">
-    <svg class="s18" data-svg2="p20/vec2d/img/trig.js#similar"></svg>
+    <svg class="s18" id="Similar"></svg>
 </a></p>
 <ul>
     <li>Similar triangles have the same set of angles.</li>
@@ -64,16 +64,16 @@
     <p class="TeX">\angle A = 180^\circ - 90^\circ - 38.7^\circ = 51.3^\circ</p>
 </div></section>
 
-</div></section>
+</section>
 
 <section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Practice</h3><div class="Collapse">
+<h3>Practice</h3>
 <ol>
 <li>Students conducting a motion experiment set up a ramp that has a length of 1.50 metres. The ramp is inclined so that the bottom of the ramp is on the floor and the higher end of the ramp is 25.0 cm above the floor.
 <ol type="a">
     <li>Calculate the incline of the ramp (angle between the ramp and the floor). Include an illustration.</li>
     <div class="Answer">
-        <p class="Center"><svg class="s20" data-svg2="p20/vec2d/img/trig.js#ramp"></svg></p>
+        <p class="Center"><svg class="s20" id="Ramp"></svg></p>
         <p class="TeX">\sin\theta = \rm{\frac{Opp}{Hyp} = \frac{0.250\ m}{1.50\ m} = 0.167}</p>
         <p class="TeX">\theta=\sin^{-1} 0.167 = 9.59^\circ</p>
     </div>
@@ -89,7 +89,7 @@
 
 <li>
     <p>A hiker walks 5.0 kilometres due east from point A to B as illustrated. She then walks to point C, which is 8.0 km directly north of A. Calculate the distance she walked between B and C, and the angle made at point B.</p>
-    <p class="Center"><svg class="s12" data-svg2="p20/vec2d/img/trig.js#Q2"></svg></p>
+    <p class="Center"><svg class="s12" id="Q2"></svg></p>
 </li>
 <div class="Answer">
     <p class="TeX">a = \sqrt{b^2 + c^2} = \rm \sqrt{5.0^2 + 8.0^2}\ km = 9.4\ km</p>
@@ -100,7 +100,7 @@
 <ol type="a">
     <li>Plot and label the 8-ball’s initial and final positions on graph paper. Connect the two points with an arrow.</li>
     <li>Construct a right-angle triangle by drawing a horizontal line from the 8-ball’s initial position and a vertical line from the 8-ball’s final position until the two lines meet at a right angle. Label the lengths of these two “legs” of the triangle.</li>
-    <p class="Center Answer"><svg class="s20" data-svg2="p20/vec2d/img/trig.js#ball8"></svg></p>
+    <p class="Center Answer"><svg class="s20" id="Ball8"></svg></p>
 
     <li>Using trigonometry, calculate the hypotenuse of the triangle (the distance between the 8-ball’s initial and final positions).
     <div class="Answer">
@@ -120,7 +120,7 @@
 
 <li>
     <p>Astronomers observed a star during March and found that it appeared at an angle of 18.00000° from Earth’s orbit, as illustrated. They observed the same star in September and found the angle to be 18.00020°. The points labelled M and S represent Earth’s position in March and September respectively. The diameter of Earth’s orbit (the line segment MS) is <span class="TeX">d</span> = 2.992 × 10<sup>8</sup> km. The diagram is <b>not</b> to scale because the star is <em>really</em> far away!</p>
-    <p class="Center"><svg class="s20" data-svg2="p20/vec2d/img/trig.js#star"></svg></p>
+    <p class="Center"><svg class="s20" id="Star"></svg></p>
     <p>Calculate the distance to the star, i.e. the hypotenuse* of the two right triangles.</p>
     <p>*The two measured angles (18.00000° and 18.00020°) would be <em>equal</em> if we round to five or fewer significant digits. This means that the two hypotenuses will also be equal up to five significant digits! You can solve for <em>either</em> hypotenuse since they are effectively the same!</p>
 </li>
@@ -168,33 +168,17 @@
 <p class="Answer">When two of the sides are known, use the corresponding <em>inverse</em> trig ratio; for example, use <span class="TeX">\sin^{-1}</span> to find the angle when the opposite side and hypotenuse are known.</p>
 
 </ol>
-</div></section>
-
-<!-- <section class="Post NoPrintIcon" data-show="1" data-action="gdrv">
-    <h3>Handouts</h3><div class="Collapse">
-    <p class="Var">handouts</p>
-    <p class="BtnGrid"><button data-action="gdrv" data-gdrv="1dbeWmeTW-5YhaXQN7aZ2-6ZTevsGuHXo">Assignment</button></p>
-</div></section> -->
+</section>
 
 <script type="text/javascript">
 
-loadFeed.data = {up: "p20/home", prev: "p20/kin/rev", next: "p20/vec2d/mag",
-}
-
-</script>
-
-<script type="text/javascript">
-
-page({title: "?", s: "2028.1.1", a: 1, handou: "",
-    svg2: [
-        // ["#id", "jsfile", "name", arg],
-        ["#4", "p20/vec2d/img/trig", "pretest"],
-        ["#18", "p20/vec2d/img/trig", "similar"],
-        ["#76", "p20/vec2d/img/trig", "ramp"],
-        ["#92", "p20/vec2d/img/trig", "Q2"],
-        ["#103", "p20/vec2d/img/trig", "ball8"],
-        ["#123", "p20/vec2d/img/trig", "star"],
-    ],
-});
+page({svg2: [
+    ["#Pretest", "p20/vec2d/img/trig", "pretest"],
+    ["#Similar", "p20/vec2d/img/trig", "similar"],
+    ["#Ramp", "p20/vec2d/img/trig", "ramp"],
+    ["#Q2", "p20/vec2d/img/trig", "Q2"],
+    ["#Ball8", "p20/vec2d/img/trig", "ball8"],
+    ["#Star", "p20/vec2d/img/trig", "star"],
+]});
 
 </script>

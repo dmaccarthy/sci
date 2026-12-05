@@ -3,8 +3,10 @@ page.cal.p20 = [ // Calendar items
     ["2027.2.1", "Video Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/scatter@post=handouts"}}],
     ["2027.2.3", "Lab: Rolling Ball", {attr: {"data-feed": "p20/kin/displ@post=handouts"}}],
     ["2027.2.9", "Position & Displacement (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
-    // ["2027.2.16", "Kinematics Quiz [Tentative]", {class: "Bold"}],
-    ["2027.6.17", "Exam Week Begins"],
+    ["2027.2.16", "Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/acc@post=handouts"}}],
+    ["2027.2.22", "Uniform Accelerated Motion (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
+    ["2027.2.24", "Kinematics Quiz [Tentative]", {class: "Bold"}],
+    // ["2027.6.17", "Exam Week Begins"],
 ];
 
 { // Chapters
@@ -12,7 +14,7 @@ home.item("home", {page: "p20", icon: "rocket", title: "Physics 20", data: {cal:
 _ = d => home.item("p20", d);
 // _({page: "skill", icon: "graph", title: "Math & Science 10 Review", data: {cal: false}});
 _({page: "kin", icon: "train", title: "One-Dimensional Motion", data: {cal: false}});
-// _({page: "vec2d", icon: "soccer", title: "Two-Dimensional Motion", data: {cal: false}});
+_({page: "vec2d", icon: "soccer", title: "Two-Dimensional Motion", data: {cal: false}});
 // _({page: "dyn", icon: "rocket", title: "Newton’s Laws", data: {cal: false}});
 // _({page: "grav", icon: "earth", title: "Gravitation", data: {cal: false}});
 // _({page: "energy", icon: "archer.webp", title: "Energy & Work", data: {cal: false}});
@@ -26,7 +28,6 @@ _({page: "kin", icon: "train", title: "One-Dimensional Motion", data: {cal: fals
 { // Review
 _ = d => home.item("p20/skill", d);
 _({page: "expDes", title: "Experiment Design & Analysis", data: {s: "2027.2.9", a: "2027.2.10"}});
-_({page: "sciNot", title: "Significant Digits & Scientific Notation"});
 _({page: "si", title: "SI Units"});
 _({page: "rev", icon:"review", icon:"review", title: "Chapter Review", data: {cal: false}});
 }
@@ -37,22 +38,23 @@ _ = d => home.item("p20/kin", d);
 _({page: "scatter", title: "Scatter Plots & Slope", data: {s: "2027.2.1", cal: "2027.2.2", a: "2027.2.3"}});
 _({page: "displ", title: "Position & Displacement", data: {s: "2027.2.8", a: "2027.2.10"}});
 _({page: "algebra", title: "Algebra", data: {s: "2027.2.10", a: "2027.2.11"}});
-// _({page: "vel", title: "Velocity & Speed"});
-_({page: "graph", title: "Motion Graphs"});
-// _({page: "acc", title: "Acceleration"});
-// _({page: "uam", title: "Uniform Accelerated Motion"});
+_({page: "vel", title: "Velocity & Speed", data: {s: "2027.2.11", a: "2027.2.12"}});
+_({page: "graph", title: "Motion Graphs", data: {s: "2027.2.12", a: "2027.2.16"}});
+_({page: "sciNot", title: "Significant Digits & Scientific Notation", data: {s: "2027.2.17", a: "2027.2.18"}});
+_({page: "acc", title: "Acceleration", data: {s: "2027.2.18", a: "2027.2.19"}});
+_({page: "uam", title: "Uniform Accelerated Motion", data: {s: "2027.2.19", a: "2027.2.23"}});
 _({page: "rev", icon:"review", title: "Chapter Review", data: {cal: false}});
 }
 
 { // Vec2d
 _ = d => home.item("p20/vec2d", d);
-// _({page: "trig", title: ""});
-// _({page: "mag", title: ""});
-// _({page: "diag", title: ""});
-// _({page: "polar", title: ""});
-_({page: "arith", title: "Vector Arithmetic"});
-_({page: "cannon", title: "Cannonball Simulation"});
-// _({page: "proj", title: ""});
+_({page: "diag", title: "Vector Diagrams", data: {s: "9999.3.1", a: ""}});
+_({page: "trig", title: "Trigonometry Review", data: {s: "9999.3.1", a: ""}});
+_({page: "mag", title: "Magnitude & Direction", data: {s: "9999.3.1", a: ""}});
+_({page: "polar", title: "Polar & Cartesian Form", data: {s: "9999.3.1", a: ""}});
+_({page: "arith", title: "Vector Arithmetic", data: {s: "9999.3.1", a: ""}});
+_({page: "cannon", title: "Cannonball Simulation", data: {s: "9999.3.1", a: ""}});
+_({page: "proj", title: "Projectile Motion", data: {s: "9999.3.1", a: ""}});
 _({page: "rev", icon:"review", title: "Chapter Review", data: {cal: false}});
 }
 

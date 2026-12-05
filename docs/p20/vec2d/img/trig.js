@@ -1,4 +1,4 @@
-SVG2.cache("p20/vec2d/img/trig.js", {
+scripts.cache["p20/vec2d/img/trig"] = {
 
 pretest: (sel) => {
     let svg = new SVG2(sel, {scale: 37, lrbt: [-1, 15, -1, 5], grid: 1});
@@ -114,16 +114,16 @@ star: (sel) => {
     svg.$.on("click", () => g.$.fadeToggle());
 },
 
-Q2: (sel) => {
-    let svg = SVG2.vec_diag(sel, [[5, 0], [-5, 8]], {lrbt: [-2, 6, -1, 9],
-        scale: 40, margin: 8, grid: 0.5, label: [1, 0]});
-    svg.$.find(".Component").remove();
-    let g = svg.group("sans", 18);
-    g.text("km", [-2, "4", "bl"]);
-    g = g.group(20, "bold");
+Q2: sel => {
+    let svg = new SVG2(sel, {lrbt: [-2, 6, -1, 9], scale: 40, margin: [8, 8, 8, 8], grid: 0.5});
+    svg.ticks_xy([-2, 6.1, 1], [-1, 9.1, 1], {default: true});
+    svg.tip_to_tail([[5, 0], [-5, 8]]);
+    svg.$.find(".Component, .Zero").remove();
+    let g = svg.group("sans", 20, "bold");
     g.text("A", [0.35, 0.35]);
     g.text("B", [5.35, 0.35]);
     g.text("C", [0.4, 8.25]);
+    svg.text("km", [6, 9, "tr"], 0, ["sans", 18]);
 },
 
-});
+};

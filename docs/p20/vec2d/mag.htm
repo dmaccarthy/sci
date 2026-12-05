@@ -1,21 +1,20 @@
 <section class="Post" data-action="slides">
-<h3>Lesson Notes</h3><div class="Collapse">
 
-<section class="Slide Center">
+<section class="Slide Center Present">
 <h1 id="Title">Magnitude &amp; Direction</h1>
 </section>
 
 <section class="Slide"><h3>Direction</h3>
 <p>Motion in a straight line is called <em>one-dimensional</em> (1D) because we only need one coordinate axis to describe an object’s position.</p>
 
-<p class="Center"><svg data-svg2="p20/kin/img/bike.js#bike" class="s28"></svg></p>
+<p class="Center"><svg id="Bike" class="s28"></svg></p>
 <ul><li>There are only two possible directions that a vector can have: positive or negative.</li></ul>
 
 <p>Motion in a plane (like a sports field) is <em>two-dimensional</em> (2D) because we need two axes to describe the motion (<span class="TeX">x</span> and <span class="TeX">y</span>).</p>
 <ul>
     <li>There are infinitely many possible directions.</li>
     <li>The conventional method of describing a direction is to use an angle.
-        <p class="Center"><svg class="s20" data-svg2="p20/vec2d/img/mag.js#dir2d"></svg></p>
+        <p class="Center"><svg class="s20" id="Dir2D"></svg></p>
     </li>
     <li>The direction parallel to the positive <span class="TeX">x</span>-axis is assigned an angle of 0°.</li>
     <li>Angles are measured counter-clockwise from 0°.</li>
@@ -41,15 +40,13 @@
     <li>For example, <span class="TeX">\Delta\va{d} = 12\ \rm{m}\ [−14°]</span> means a displacement of 12 metres in a direction 14° clockwise from the +<span class="TeX">x</span>-direction.</li>
 </ul>
 </section>
-</div></section>
+</section>
 
-<section class="Post" data-action="video">
-    <h3>Video</h3>
-    <div class="Collapse" data-yt="lMbTTjejaug"></div>
+<section class="Post NoPrint" data-yt="lMbTTjejaug" data-action="video">
 </section>
 
 <section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Practice</h3><div class="Collapse">
+<h3>Practice</h3>
 <ol>
     <li>Express each of these directions as a positive angle.
     <ol type="a">
@@ -102,7 +99,7 @@
 
     <li>A hiker with an initial position of <span class="TeX">{\va{d}}_i</span> = (–2.0, +5.0) km follows a winding path to a final position of <span class="TeX">{\va{d}}_f</span> = (+5.0, +1.0) km.<ol type="a">
         <li>Illustrate the hiker’s displacement as an arrow from <span class="TeX">{\va{d}}_i</span> to <span class="TeX">{\va{d}}_f</span>. Remember to use the same scale for both axes.</li>
-        <p class="Answer Center"><svg class="s20" data-svg2="p20/vec2d/img/mag.js#hiker"></svg></p>
+        <p class="Answer Center"><svg class="s20" id="Hiker"></svg></p>
         <li>Use a protractor to measure the direction of the displacement vector. Label this angle as <span class="TeX">\theta</span> on your diagram.</li>
         <p class="Answer">–30°</p>
         <li>Use a ruler or other straight edge to measure the magnitude of the displacement vector. Remember to account for the scale of the drawing.</li>
@@ -114,7 +111,7 @@
 
     <li>A student kicks a soccer ball, causing it to undergo a displacement of 20.0 metres [120°].<ol type="a">
         <li>Using a protractor and a ruler or other straight edge, draw an accurate illustration of the displacement vector. Indicate the scale of your diagram. Since the choice of origin is arbitrary, take the initial position of the ball as the origin.</li>
-        <p class="Answer Center"><svg class="s12" data-svg2="p20/vec2d/img/mag.js#soccer"></svg></p>
+        <p class="Answer Center"><svg class="s12" id="Soccer"></svg></p>
         <li>Measure the coordinates of the soccer ball’s final position.</li>
         <p class="Answer">(–10.0, +17.3) m</p>
     </ol>
@@ -135,25 +132,15 @@
     <li>Define the <em class="Defn">magnitude</em> of a vector.</li>
     <p class="Answer">This is the <em>size</em> of the vector with the direction excluded.</p>
 </ol>
-</div></section>
+</section>
 
 <script type="text/javascript">
 
-loadFeed.data = {
-    up: "p20/home", prev: "p20/vec2d/trig", next: "p20/vec2d/diag",
-}
-
-</script>
-<script type="text/javascript">
-
-page({title: "?", s: "2028.1.1", a: 1, handou: "",
-    svg2: [
-        // ["#id", "jsfile", "name", arg],
-        ["#11", "p20/kin/img/bike", "bike" class],
-        ["#18", "p20/vec2d/img/mag", "dir2d"],
-        ["#105", "p20/vec2d/img/mag", "hiker"],
-        ["#117", "p20/vec2d/img/mag", "soccer"],
-    ],
-});
+page({svg2: [
+    ["#Bike", "p20/kin/img/bike", "bike"],
+    ["#Dir2D", "p20/vec2d/img/mag", "dir2d"],
+    ["#Hiker", "p20/vec2d/img/mag", "hiker"],
+    ["#Soccer", "p20/vec2d/img/mag", "soccer"],
+]});
 
 </script>

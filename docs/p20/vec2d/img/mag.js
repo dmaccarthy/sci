@@ -1,4 +1,4 @@
-SVG2.cache("p20/vec2d/img/mag.js", {
+scripts.cache["p20/vec2d/img/mag"] = {
 
 dir2d: (sel) => {
     let svg = new SVG2(sel, {scale: 48, lrbt: [-3.5, 4.5, -2.5, 2.5], grid: 0, margin: [0, 0, 12, 12]});
@@ -29,29 +29,29 @@ dir2d: (sel) => {
     svg.click_toggle(7);
 },
 
-hiker: (sel) => {
-    let svg = SVG2.vec_diag(sel, [[7, -4]], {lrbt: [-3, 6, -1, 6], scale: 40,
-        margin: [8, 8, 8, 12], grid: 0.5, shift: [-2, 5], label: [1, 0]});
-    svg.$.find(".Component").remove();
+hiker: sel => {
+    let svg = new SVG2(sel, {lrbt: [-3, 6, -1, 6], scale: 40, margin: [8, 8, 8, 8], grid: 0.5});
+    svg.ticks_xy([-3, 6.1, 1], [-1, 6.1, 1], {default: true});
 
-    svg.gtext("km", "sans", [0.5, 6]);
-    let g = svg.group();
-    g.$.insertBefore(svg.$.find(".TipToTail2D"));
-    css(g.line([1, 5], [-2, 5]), "black@2", "#0065fe"); //.css({stroke: "black", "stroke-width": 2});
-    g.plot([[5, 1], [-2, 5]], "5").css({"fill-opacity": 0.7});
+    svg.plot([[5, 1], [-2, 5]], "5").css({"fill-opacity": 0.7});
+    css(svg.line([1, 5], [-2, 5]), "black@2");
+    svg.arrow({tail: [-2, 5], tip: [5, 1]}, {tail: "7"}).css("arrow");
+    svg.$.find(".Zero").remove();
+    svg.text("km", [6, 6, "tr"], 0, ["sans", 18]);
 
-    svg.mjax("\\theta", {scale: 0.8}, [-0.8, 4.8]);
+    svg.mjax("\\theta", {scale: 0.8}, [-0.8, 4.75]);
     svg.mjax("\\va{d}_i", null, [-2.7, 5.75], "#0065fe");
-    svg.mjax("\\va{d}_f", null, [5.5, 1.5], "#0065fe");
+    svg.mjax("\\va{d}_f", null, [5.5, 1.55], "#0065fe");
     svg.mjax("\\Delta\\va{d}", null, [2.5, 3.5], "red");
 },
 
-soccer: (sel) => {
-    let svg = SVG2.vec_diag(sel, [vec2d(20, 120)], {lrbt: [-12, 2, -2, 20],
-        scale: 20, margin: 8, grid: 1, label: [2, 0]});
-    svg.$.find(".Component").remove();
+soccer: sel => {
+    let svg = new SVG2(sel, {lrbt: [-12, 2, -2, 20], scale: 20, margin: [16, 8, 8, 12], grid: 1});
+    svg.ticks_xy([-12, 2.1, 2], [-2, 20.1, 2], {default: true});
+    svg.$.find(".Zero").remove();
     css(svg.circle(20), "none", "grey@0.5");
-    svg.gtext("m", "sans", [1, 20]);
+    svg.text("m", [1, 20], 0, ["sans", 18]);
+    svg.arrow({tail: [0, 0], tip: vec2d(20, 120)}, {tail: "7"}).css("arrow");
 },
  
-});
+};

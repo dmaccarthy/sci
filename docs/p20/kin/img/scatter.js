@@ -1,26 +1,34 @@
 scripts.cache["p20/kin/img/scatter"] = {
 
 wtLoss: (sel, tog) => {
-    let svg = new SVG2(sel, {size: [640, 400], lrbt: [0, 30, 77, 82], grid: [1, 0.25], margin: [64, 10, 54, 10]});
-    let e = svg.find("g.Grid").$;
-    css($(e.find("line")[30]), "black@1").appendTo(e);
-
-    // Tick marks and labels
-    let opt = {size: ["-6", 0], label: 0, shift: "-8", css: ["sans", 15]};
-    svg.ticks({x: [0, 31, 3], ...opt}).shift_by([0, 77]).css(".Toggle0");
-    svg.ticks({y: [77, 82.1, 1], ...opt}).css(".Toggle1");
-    let g = svg.group("sans", 18);
-    g.text("Time / days", [15, 76.5, "t"], 0, ".Toggle0");
-    g.text("Mass / kg", ["-36", 79.5, "b"], 90, ".Toggle1");
-
     // Data
-    let x = [...range(3, 28, 3)];
-    let y = [80.8, 80.8, 80, 79.8, 80, 79.7, 79.1, 79.3, 78.5];
+    let x = new RArray(...range(3, 28, 3));
+    let y = new RArray(80.8, 80.8, 80, 79.8, 80, 79.7, 79.1, 79.3, 78.5);
     let eq = lin_reg_xy(x, y).fn;
-    css(svg.line([0, eq(0)], [30, eq(30)]), ".Toggle3", "#0065fe@2");
-    svg.plot({x: x, y: y}, "5").css(".Toggle2", "#0065fe", "black@1");
 
-    if (tog) svg.click_toggle(4, 0);
+    // Graph
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 30, 3], [78, 82, 1] /* options */],
+        grid: [1, 0.25], scaleX: 20, margin: [56, 12, 60, 12],
+        titles: [["Time / days", 77.6], ["Mass / kg", "-36"]], // Accepts 'theta' and 'css' arguments
+        plot: [{x: x, y: y, args: ["5"]}],                     // Accepts 'css'
+        loci: [{points: eq}],                                  // Accepts 'css' and 'func'/'param'/'args'
+    });
+
+    // Shift x-axis
+    svg.find("g.TicksX").shift_by([0, 78]);
+    let g = svg.$.find("g.Grid");
+    css(g.children("line")[30], ".Axis", "black@1").appendTo(g);
+
+    // Interaction
+    if (tog) {
+        svg.set_toggles(0, "g.TicksX", "g.Titles > g:nth-child(1)");
+        svg.set_toggles(1, "g.TicksY", "g.Titles > g:nth-child(2)");
+        svg.set_toggles(2, "g.Plot");
+        svg.asterisk(6, "6").shift_by([x.mean(), y.mean()]).css(".Toggle3", "red@2");
+        svg.set_toggles(4, "g.Loci");
+        svg.click_toggle(5);
+    }
 },
 
 };

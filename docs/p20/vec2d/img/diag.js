@@ -1,18 +1,19 @@
-SVG2.cache("p20/vec2d/img/diag.js", {
+scripts.cache["p20/vec2d/img/diag"] = {
 
-Ex1: (sel) => {
-    let svg = SVG2.vec_diag(sel, [[5, -4]], {shift: [-3, 2],
-        lrbt: [-4, 3, -3, 3], scale: 50, margin: 8, grid: 0.5, label: [1, 0]});
+Ex1: sel => {
+    let svg = new SVG2(sel, {lrbt: [-4, 3, -3, 3], scale: 50, margin: 8, grid: 0.5});
+    svg.ticks_xy([-4, 3, 1], [-3, 3, 1], {default: true, removeZero: true});
+    svg.text("m", [3, 3, "tr"], 0, ["sans", 18]);
     let g = svg.group("#0065fe");
-    g.$.insertBefore(svg.$.find(".TipToTail2D"));
     g.circle("5", [-3, 2]);
     g.circle("5", [2, -2]);
-    svg.$.find(".Component").remove();
-    svg.gtext("m", "sans", [2.5, 2.5]);
-    let toggle = svg.group();
-    toggle.group("black@2").line([-3, 2], [-1, 2]);
-    toggle.gtext("θ", ["sans", "ital"], [-2.2, 1.75]);
-    svg.$.on("click", () => toggle.$.fadeToggle());
+    css(svg.line([-3, 2], [-1, 2]), ".Toggle0", "black@2");
+    svg.arrow({tail: [-3, 2], tip: [2, -2]}, {tail: "7"}).css("arrow");
+    svg.group(".Toggle0").mjax("\\theta", {scale: 0.8}, [-2.2, 1.75]);
+    svg.mjax("\\va{d}_i", null, [-3.6, 2.1], "#0065fe");
+    svg.mjax("\\va{d}_f", null, [2.7, -1.9], "#0065fe");
+    svg.mjax("\\Delta\\va{d}", null, [0.2, 0.6], "red");
+    svg.click_toggle(1);
 },
 
 Ex2: (sel) => {
@@ -82,7 +83,8 @@ Q4: (sel) => {
     svg.mjax("\\Delta\\va{d}", null, [-11, 3], "#0065fe");
 },
 
-Q5: (sel, Fg, a, mu) => {
+Q5: (sel, args) => {
+    let [Fg, a, mu] = args;
     let svg = new SVG2(sel, {lrbt: [-1, 1.5, -4, 0.5], scale: 92, margin: [10, 6, 10, 10], grid: 0.25});
     svg.ticks_xy([-1, 1.5, 1], [-4, 0.5, 1], {default: true, removeZero: true});
     let Fn = Fg * cos(a);
@@ -100,4 +102,4 @@ Q5: (sel, Fg, a, mu) => {
     css(svg.line([-1, tan(a)], [1.5, -1.5*tan(a)]), "lightgrey@1").insertBefore(tip);
 },
 
-});
+};

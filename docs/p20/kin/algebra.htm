@@ -11,7 +11,7 @@
 <p class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
 <p class="TeX">Q = mc\Delta T</p>
 <ul>
-    <li>When solving problems in Physics, you will often need to use <em class="Defn">algebra</em> to <em>Rearrange</em> an equation to <em class="Defn">isolate</em> the variable that you are trying to solve for.</li>
+    <li>When solving problems in Physics, you will often need to use <em class="Defn">algebra</em> to <em>rearrange</em> an equation to <em class="Defn">isolate</em> the variable that you are trying to solve for.</li>
     <li>The basic principle of algebra is that you can perform any mathematical operation to an equation, <em>as long as you do the same to both sides of the equation</em>.</li>
     <li>To isolate a variable, <em>cancel</em> all operations being done to that variable by performing the <em class="Defn">inverse</em> operation.</li>
 </ul>
@@ -87,8 +87,14 @@
         <p class="TeX">{\rm RHS} = \frac{1}{2}mv^2 = \rm{\frac{1}{2}(65.0\ kg)(15.68929\ m/s)^2 = 8000\ J}</p>
     </div>
 
-    <li>Equations with a single unknown can also be solved graphically rather than by using algebra. Using a graphing calculator or app, enter the left side and the right side of the equation as two separate expressions. Adjust the graph window so you can see the intersection(s) of the two lines or curves. The <span class="NoWrap"><span class="TeX">x</span>-coordinate</span> of the intersection point(s) is the solution(s). Solve for the speed of the cyclist graphically and sketch the graph below.</li>
-    <p class="Center Answer"><iframe class="s16 w24" src="https://www.desmos.com/calculator/yimuk565l7?embed" width="450" height="360" style="border: 1px solid #ccc" frameborder=0></iframe></p>
+    <li>Equations with a single unknown can also be solved graphically rather than by using algebra.
+        <ul>
+            <li>Using a graphing calculator or app, enter the left side and the right side of the equation as two separate expressions.</li>
+            <li>Adjust the graph window so you can see the intersection(s) of the two lines or curves.</li>
+            <li>The <span class="NoWrap"><span class="TeX">x</span>-coordinate</span> of the intersection point(s) is the solution(s).</li>
+        </ul>
+        Solve for the speed of the cyclist graphically and sketch the graph below.</li>
+    <p class="Center Answer"><svg id="Cyclist"></svg></p><!-- Desmos: yimuk565l7 -->
 
 </ol>
 </li>
@@ -208,7 +214,8 @@
     <p>We can assume that when the pendulum is on Earth, gravity is <span class="TeX">g</span> = 9.81 m/s<sup>2</sup>.</p>
     <ol type="a">
         <li>Solve for the length, <span class="TeX">L</span>, <em>graphically</em> (i.e. by using a graphing calculator to find the intersection of the curves when you graph the left and right sides of the equation as separate expressions). Sketch your graph below.</li>
-<p class="Center Answer"><iframe class="s16 w24" src="https://www.desmos.com/calculator/rbjan31osh?embed" width="500" height="500" style="border: 1px solid #ccc" frameborder=0></iframe></p>
+    <p class="Center Answer"><svg id="Pend"></svg></p><!-- Desmos: rbjan31osh -->
+
 
         <li>Solve for the length <em>algebraically</em> (i.e. by rearranging the equation to isolate the unknown).</li>
 <div class="Answer">
@@ -338,3 +345,13 @@
 <section class="Post" data-show="1" data-action="handouts">
 <div class="json">[["Lesson Handout", "1ZQdFt4RDMNuSRc_mZD6TetCm-bd76yp8"]]</div>
 </section>
+
+<script type="text/javascript">
+
+page({svg2: [
+    ["#Cyclist", "p20/kin/img/algebra", "cyclist"],
+    ["#Pend", "p20/kin/img/algebra", "pend"],
+],
+});
+
+</script>
