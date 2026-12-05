@@ -79,6 +79,13 @@ find_all(selector) {
     return g;
 }
 
+set_toggles = function(n, ...args) {
+    for (let arg of args) {
+        if (!(arg instanceof Array)) arg = [arg];
+        this.find(...arg).addClass(`Toggle${n}`);
+    }
+}
+
 
 /*** Modifying properties ***/
 
@@ -447,8 +454,34 @@ locus(eq, param, args) {return new SVG2locus(this, eq, param, args)}
 path(start) {return new SVG2path(this, start)}
 
 star(n, far, near) {
+    /* Draw an n-pointed star polygon */
+    let [sx, sy] = this.svg.scale;
+    if (sy < 0) sy = -sy;
+    let pts = star_points(n, this.px_radius(far), near == null ? null : this.px_radius(near));
+    for (let i=0;i<pts.length;i++) {
+        let [x, y] = pts[i];
+        pts[i] = [x / sx, y / sy];
+    }
+    let g = this.group();
+    g.poly(pts, 1);
+    return g;
+}
+
+star_cs(n, far, near) {
+    /* Simpler star algorithm but will be distorted if x and y scales differ */
     let pts = star_points(n, this.cs_radius(far), near == null ? null : this.cs_radius(near));
     return this.poly(pts, 1);
+}
+
+asterisk(n, far) {
+    /* Draw an n-asterisk */
+    let g = this.group();
+    far = this.cs_radius(far);
+    for (let i=0;i<n;i++) {
+        let a = 360 * i / n;
+        g.group().config({theta: a}).line([0, 0], [0, far])
+    }
+    return g;
 }
 
 chevron(xy, dir, size) {
@@ -843,23 +876,26 @@ ticks(opt) { /*
 
 ticks_xy(x, y, opt) {
 /* Draw ticks/labels on both axes */
-    let gx = this.ticks({x: x, ...opt});
-    let gy = this.ticks({y: y, ...opt});
-    if (opt.removeZero) for (let g of [gx, gy])
-        g.$.find(".Zero").remove();
+    let [optx, opty] = opt instanceof Array ? opt : [opt, opt];
+
+    if (optx == null) optx = {default: true};
+    let gx = this.ticks({x: x, ...optx});
+    if (optx.removeZero) gx.$.find(".Zero").remove();
+
+    if (opty == null) opty = {default: true};
+    let gy = this.ticks({y: y, ...opty});
+    if (opty.removeZero) gy.$.find(".Zero").remove();
+
     return this;
 }
 
-plot(points, size, href, theta) {
+plot(points, size, args, theta) {
 /* Plot a sequence of points as circles, rectangles, images, text, or custom markers */
     let arr = size instanceof Array;
-    let str = false;
-    if (href == true) { // Plot strings as markers
-        str = true;
-        if (!arr) {
-            size = [...size];
-            arr = true;
-        }
+    let str = size == null;
+    if (str && !arr) { // Plot strings as markers
+        args = [...args];
+        arr = true;
     }
     let g = this.group(".Plot", "#0065fe", str ? "none@" : "black@1");
     if (!(points instanceof Array)) {
@@ -872,13 +908,14 @@ plot(points, size, href, theta) {
     let i = 0;
     for (let pt of points) {
         let gi = g.group().config({theta: theta, shift: pt});
-        if (href && href != true) gi.image(href, size);
-        else if (size instanceof Function) size(gi, href);
+        if (args instanceof Function) args(gi, i);
+        else if (args && !str) gi.image(args, size);
         else if (arr) {
-            if (str) gi.text(size[i++]);
+            if (str) gi.text(args[i]);
             else gi.rect(size);
         }
         else gi.circle(size);
+        i++;
     }
     return g;
 }
@@ -1254,6 +1291,7 @@ constructor(selector, options) {
     /* <svg> element size */
     let margin = options.margin ? options.margin : 0;
     if (typeof(margin) == "number") margin = [margin, margin, margin, margin];
+    if (margin.length == 2) margin = [...margin, ...margin];
     let lrbt = options.lrbt;
     let s = options.scale;
     if (s && !(s instanceof Array)) s = [s, s];
@@ -1702,6 +1740,55 @@ click_toggle(n, click, init, solo, ...a) {
 
 
 /*** Diagram helpers ***/
+
+static graph = (sel, opt) => {
+    /* Draw a scatter plot / line graph [See p20/kin/img/scatter.js#WtLoss for usage] */
+    let lrbt = opt.lrbt;
+    let ticks = opt.ticks;
+    if (ticks.length == 2) ticks = [...ticks, {default: true}];
+    if (lrbt == null) {
+        let [x, y] = [ticks[0], ticks[1]];
+        lrbt = [x[0], x[1], y[0], y[1]];
+    }
+    let grid = opt.grid;
+    let scale = opt.scaleX ? new RArray(grid[0], 1 / grid[1]).times(opt.scaleX) : opt.scale;
+    let svg = new SVG2(sel, {scale: scale, lrbt: lrbt, grid: grid, margin: opt.margin});
+    let [x0, x1, y0, y1] = svg.lrbt;
+    svg.ticks_xy(...ticks);
+    if (opt.titles) {
+        let t = svg.group(".Titles", "sans", 18);
+        let i = 0;
+        for (let x of opt.titles) {
+            if (!(x[1] instanceof Array)) {
+                let xnew = i % 2 ? [x[1], (y0 + y1) / 2, "b"] : [(x0 + x1) / 2, x[1], "t"];
+                x = [x[0], xnew, ...x.slice(2)];
+                if (i == 1 && x.length == 2) x.push(90);
+            }
+            t.text(...x);
+            i++;
+        }
+    }
+    if (opt.loci) {
+        let g = svg.group(".Loci", "#0065fe@2", "none");
+        for (let p of opt.loci) {
+            let style = p.css ? p.css : [];
+            if (p.points) {
+                let pts = p.points;
+                if (pts instanceof Function) pts = [[x0, pts(x0)], [x1, pts(x1)]];
+                css(g.line(...pts), ...style);
+            }
+            else g.locus(p.func, p.param, p.args).css(...style);
+        }
+    }
+    if (opt.plot) {
+        let plots = svg.group(".Plots", "#0065fe", "black@1");
+        for (let p of opt.plot) {
+            let g = plots.plot({x: p.x, y: p.y}, ...p.args);
+            if (p.css) g.css(...p.css);
+        }
+    }
+    return svg;
+}
 
 static vec_diag(sel, vecs, opt) {
 /* Draw a vector diagram in an <svg> tag */
