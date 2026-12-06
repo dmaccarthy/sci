@@ -1741,7 +1741,21 @@ click_toggle(n, click, init, solo, ...a) {
 
 /*** Diagram helpers ***/
 
-static graph = (sel, opt) => {
+static qr(sel, square, data) {
+    /* Draw a QR code */
+    let [r, c] = [data.length, new RArray(...data[0]).sum()];
+    let svg = new SVG2(sel, {lrbt: [0, c, -r, 0], scale: square});
+    for (let y=0; y<r; y++) {
+        let x = 0, black = true;
+        for (let w of data[y]) {
+            if (black) svg.rect([w, 1], [x, -y, "tl"]);
+            x += w;
+            black = !black;
+        }
+    }
+}
+
+static graph(sel, opt) {
     /* Draw a scatter plot / line graph [See p20/kin/img/scatter.js#WtLoss for usage] */
     let lrbt = opt.lrbt;
     let ticks = opt.ticks;
