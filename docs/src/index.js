@@ -834,7 +834,10 @@ $(() => {
         $("body").addClass("Print").css("margin-top", "");
         $("#Top, .NoPrint").remove();
         $("main").css("max-width", "100vw");
-    }).on("afterprint", () => location.reload());
+    }).on("afterprint", () => {
+        let h2 = $("<h2>").addClass("NoPrint Link").html("Exit Print View").prependTo("body");
+        h2.on("click", () => location.reload());
+    });
     w.on("keydown", ev => {
         ev = ev.originalEvent;
         let [key, code] = [ev.key, ev.code];
