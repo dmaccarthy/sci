@@ -27,6 +27,7 @@ page.cal.s10 = [ // Calendar items
     ["2026.12.7", "Lab: Photosynthesis in Aquatic Plants", {attr: {"data-feed": "s10/bio/bio3/photo@post=handouts"}}],
     ["2026.12.9", "Lab: Leaf Tissues", {attr: {"data-feed": "s10/bio/bio3/spec@post=handouts"}}],
     ["2026.12.4", "Quiz: Cells & Transport", {attr: {class: "Bold"}}],
+    ["2026.12.11", "Quiz: Plant Systems", {attr: {class: "Bold"}}],
     ["2026.12.17", "Unit Exam: Biology", {attr: {class: "Bold"}}],
     ["2027.1.28", "Final Exam", {attr: {class: "Bold"}}],
 ];
