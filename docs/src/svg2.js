@@ -1743,11 +1743,25 @@ click_toggle(n, click, init, solo, ...a) {
 
 static qr(sel, square, data) {
     /* Draw a QR code */
-    let [r, c] = [data.length, new RArray(...data[0]).sum()];
+    let get_data = d => {
+        if (typeof(d) == "string") {
+            let a = [];
+            for (let i=0;i<d.length;i++) {
+                let c = d.charCodeAt(i) - 48;
+                a.push(c > 9 ? c - 7 : c);
+            }
+            d = a;
+        }
+        return d;
+    }
+
+    let [r, c] = [data.length, new RArray(...get_data(data[0])).sum()];
     let svg = new SVG2(sel, {lrbt: [0, c, -r, 0], scale: square});
+
     for (let y=0; y<r; y++) {
         let x = 0, black = true;
-        for (let w of data[y]) {
+        let row = get_data(data[y]);
+        for (let w of row) {
             if (black) svg.rect([w, 1], [x, -y, "tl"]);
             x += w;
             black = !black;
