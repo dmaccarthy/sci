@@ -370,7 +370,7 @@ ellipse(r, posn, selector) {
 rect(size, posn, selector) {
 /* Modify or append a <rect> to the <g> element */
     let e = selector ? $($(selector)[0]) : this.create_child("rect");
-    let f = (x) => x.toFixed(this.svg.decimals);
+    let f = this.svg.fix();
     let [w, h, x, y] = this.rect_xy(size, posn);
     return e.attr({width: f(w), height: f(h), x: f(x), y: f(y)});
 }
@@ -1401,6 +1401,22 @@ static* spring_points(p0, p1, n, dx, dy) {
 
 /*** Coordinates and metrics ***/
 
+fix() {
+    /* */
+    return x => {
+        let s = x.toFixed(this.decimals);
+        if (s.indexOf('e') == -1) {
+            let i = s.indexOf('.');
+            if (i > -1) {
+                let n = s.length - 1;
+                while (s.charAt(n) == '0') n --;
+                s = s.substring(0, i == n ? n : n + 1);
+            }
+        }
+        return s;
+    }
+}
+
 static auto_lrbt(w, h, l, r, b, t) {
 /* Calculate coordinate limits so axes have the same scale */
     if (t == null) {
@@ -1756,14 +1772,17 @@ static qr(sel, square, data) {
     }
 
     let [r, c] = [data.length, new RArray(...get_data(data[0])).sum()];
-    let svg = new SVG2(sel, {lrbt: [0, c, -r, 0], scale: square});
+    let svg = new SVG2(sel, {lrbt: [0, c * square, -r * square, 0], scale: 1});
+    svg.$.attr("shape-rendering", "crispEdges");
+    let g = svg.group("black", "none@");
 
+    let sq = square;
     for (let y=0; y<r; y++) {
         let x = 0, black = true;
         let row = get_data(data[y]);
         for (let w of row) {
-            if (black) svg.rect([w, 1], [x, -y, "tl"]);
-            x += w;
+            if (black) g.rect([w * sq, sq], [x, (0 - y) * square, "tl"]);
+            x += w * square;
             black = !black;
         }
     }
