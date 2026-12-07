@@ -835,8 +835,8 @@ $(() => {
         $("#Top, .NoPrint").remove();
         $("main").css("max-width", "100vw");
     }).on("afterprint", () => {
-        let h2 = $("<h2>").addClass("NoPrint Link").html("Exit Print View").prependTo("body");
-        h2.on("click", () => location.reload());
+        let h2 = $("<h2>").addClass("NoPrint Link").css({color: "red"}).html("[Exit Print View]");
+        h2.prependTo("body").on("click", () => location.reload());
     });
     w.on("keydown", ev => {
         ev = ev.originalEvent;
@@ -858,8 +858,9 @@ $(() => {
                 };
             }
             else {
-                if (code == "BracketLeft") page.jump(-1);
-                else if (code == "BracketRight") page.jump(1);
+                if (code == "ArrowLeft") page.jump(-1);
+                else if (code == "ArrowRight") page.jump(1);
+                console.log(ev);
             }
         }
     });
