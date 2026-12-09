@@ -37,7 +37,7 @@ home.item("home", {page: "s10", icon: "microscope", title: "Science 10", data: {
 _ = d => home.item("s10", d);
 _({page: "chem", icon: "testtube.webp", title: "Chemistry", data: {cal: false, s: "2026.10.7"}});
 _({page: "phys", icon: "soccer", title: "Physics", data: {cal: false, s: "2026.11.16"}});
-_({page: "bio", icon: "microscope", title: "Biology", data: {cal: false, s: "9999.1.1"}});
+_({page: "bio", icon: "microscope", title: "Biology", data: {cal: false, s: "2026.12.10"}});
 _({page: "clim", icon: "earth", title: "Climate", data: {cal: false, s: "9999.1.1"}});
 }
 
