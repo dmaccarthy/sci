@@ -1,30 +1,34 @@
 <section class="Post" data-action="slides">
+<p class="NoSpan" data-text-ref="@PP, pg. 21–22"></p>
 
 <section class="Slide Center Present">
 <h1 id="Title">Velocity &amp; Speed</h1>
 </section>
 
 <section class="Slide"><h3>Velocity</h3>
-    <p>We learned in the last lesson that <em>displacement</em> measures the <em>change</em> in an object’s <em>position</em>.</p>
+    <p>We learned in an earlier lesson that <em>displacement</em> measures the <em>change</em> in an object’s <em>position</em>.</p>
     <div>
         <p><em class="Defn">Velocity</em> measures how quickly the position changes, or the <em>rate</em> of displacement:</p>
-        <p data-cue="prev" class="TeX">\va{v} = {\Delta\va{d}\over \Delta t}</p>
+        <p data-cue="prev" class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
     </div>
     <ul>
-        <li>Velocity, like displacement, is a vector.</li>
+        <li>Like displacement, velocity is a vector.</li>
         <li>The SI unit of velocity is metres per second.</li>
-        <li>The conversion factor to or from km/h is<p class="TeX">\rm{1\ m/s = 3.6\ km/h}</p></li>
+        <li>The conversion factor to or from km/h is:<p class="TeX">\rm{1\ m/s = 3.6\ km/h}</p></li>
     </ul>
 </section>
 
 <section class="Slide"><h3>Motion Graph</h3>
-    <p data-cue="none" class="Center"><svg id="Graph1" class="s20"></svg></p>
-    <p data-cue="none" class="Present TeX">\va{v} = {\Delta\va{d}\over \Delta t}</p>
-    <p class="TeX">\va{v} = \rm{(+7.0\ m) - (-5.0\ m)\over 4.0\ s - 0.0\ s}</p>
-    <p class="TeX">= \rm{{+12.0\ m \over 4.0\ s}}</p>
-    <p class="TeX">= \rm{+3.0\ m/s}</p>
+    <p>Here is a graph of the bicycle motion that we used as an example for the <a data-feed="p20/kin/displ">Position &amp; Displacement</a> lesson.</p>
+    <p data-cue="prev" class="Center"><svg id="Graph1" class="s20"></svg></p>
+    <p>We can use the velocity equation above to calculate the bike’s velocity:</p>
+    <p data-cue="prev" class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
+    <p class="TeX">= \rm \frac{(+7.0\ m) - (-5.0\ m)}{4.0\ s - 0.0\ s}</p>
+    <p class="TeX">= \rm \frac{+12.0\ m}{4.0\ s} = +3.0\ m/s</p>
 	<ul>
-        <li >Since <span class="TeX">\Delta\va{d}</span> is the “rise” of the graph and <span class="TeX">\Delta t</span> is the “run”, velocity is the <em>slope</em> of the line.</li>
+        <li>The numerator of the equation, <span class="TeX">\Delta\va{d}</span>, is the “rise” of the graph</li>
+        <li>The denominator, <span class="TeX">\Delta t</span>, is the “run”.</li>
+        <li>Therefore, velocity is the <em>slope</em> of the line.</li>
     </ul>
 	<p>When the graph is a straight line, the motion is classified as <em class="Defn">uniform motion</em>.</p>
     <ul>
@@ -42,7 +46,7 @@
 
 <section class="Slide"><h3>Speed</h3>
     <p><em class="Defn">Speed</em> is the rate of <em>distance</em> travelled:</p>
-    <p data-cue="prev" class="TeX">v = {\Delta d\over \Delta t}</p>
+    <p data-cue="prev" class="TeX">v = \frac{\Delta d}{\Delta t}</p>
     <ul>
         <li>Remember that distance is measured along the path of the motion, while displacement is measured in a straight line.</li>
         <li>Speed is a <em>scalar</em> (no direction) while velocity is a vector.</li>
@@ -59,11 +63,11 @@
     </ul>
     <div>
         <p>Select the relevant relationship (equation):</p>
-        <p data-cue="prev" class="TeX">\va{v} = {\Delta \va{d}\over \Delta t}</p>
+        <p data-cue="prev" class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
     </div>
     <div>
         <p>Rearrange the equation to isolate the unknown:</p>
-        <p class="TeX">\va{v}{\color{red}{\Delta t}} = {\Delta \va{d}\over \Delta t} \color{red}{\Delta t}</p>
+        <p class="TeX">\va{v}{\color{red}{\Delta t}} = \frac{\Delta \va{d}}{\bcancel{\Delta t}} \color{red}\bcancel{\Delta t}</p>
     </div>
     <p class="TeX">\va{v}\Delta t = \Delta \va{d}</p>
     <div>
@@ -85,18 +89,18 @@
     </ul>
     <div>
         <p>Select the relevant relationship (equation):</p>
-        <p data-cue="prev" class="TeX">v = {\Delta d\over \Delta t}</p>
+        <p data-cue="prev" class="TeX">v = \frac{\Delta d}{\Delta t}</p>
     </div>
     <div>
         <p>Rearrange the equation to isolate the unknown:</p>
-        <p class="TeX">v{\color{red}{\Delta t}} = {\Delta d\over \Delta t} \color{red}{\Delta t}</p>
+        <p class="TeX">v{\color{red}{\Delta t}} = \frac{\Delta d}{\bcancel\Delta t} \color{red}\bcancel{\Delta t}</p>
     </div>
     <p class="TeX">v\Delta t = \Delta d</p>
-    <p class="TeX">{v\Delta t \over \color{red}{v}} = {\Delta d \over \color{red}{v}}</p>
-    <p class="TeX">\Delta t = {\Delta d \over v}</p>
+    <p class="TeX">\frac{\bcancel{v}\Delta t}{\color{red}\bcancel{v}} = \frac{\Delta d}{\color{red}{v}}</p>
+    <p class="TeX">\Delta t = \frac{\Delta d}{v}</p>
     <div>
         <p>Evaluate, including units:</p>
-        <p data-cue="prev" class="TeX">\Delta t = \rm{{800\ m \over 7.80\ m/s} = 103\ s}</p>
+        <p data-cue="prev" class="TeX">\Delta t = \rm \frac{800\ m}{7.80\ m/s} = 103\ s</p>
     </div>
     <ul>
         <li>Always use standard SI units (except when the units cancel).</li>
@@ -106,14 +110,25 @@
 
 </section>
 
-<section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Review</h3>
+<section class="Post" data-show="1" data-answers="1" data-action="practice">
+<p class="Ital">For all questions:</p>
+<ul class="Bottom2 Ital">
+    <li>Identify all givens and unknowns, and convert to standard SI units (unless you know the units will cancel!)</li>
+    <li>Write the equation(s) you will use to solve the problem as it appears on your Physics 20 data sheet.</li>
+    <li>Rearrange the equation to isolate the unknown, showing all steps.</li>
+    <li>Substitute values, including units, into the equation to determine the solution.</li>
+    <li>Round your answer to the correct number of significant digits and be sure to include units.</li>
+</ul>
 <ol>
     <li>How long will it take an aircraft that travels at 425 km/h to fly 550 km from Edmonton to Saskatoon?</li>
     <div class="Answer">
         <p>Rearrange the speed equation to isolate the time:</p>
         <p class="TeX">v = \frac{\Delta d}{\Delta t}</p>
+        <p>Multiply both sides by <span class="TeX">\Delta t</span>, then simplify:</p>
+        <p class="TeX">v{\color{#0065fe}\Delta t} = \frac{\Delta d}{\bcancel{\Delta t}}{\color{#0065fe}\bcancel{\Delta t}}</p>
         <p class="TeX">v \Delta t = \Delta d</p>
+        <p>Divide both sides by <span class="TeX">v</span>, then simplify.</p>
+        <p class="TeX">\frac{\bcancel{v} \Delta t}{\color{#0065fe}\bcancel v} = \frac{\Delta d}{\color{#0065fe}v}</p>
         <p class="TeX">\Delta t = \frac{\Delta d}{v}</p>
         <p>We could convert to standard SI units, but this is not necessary because the km cancels:</p>
         <p class="TeX">\Delta t = \rm \frac{550\ km}{425\ km/h} = 1.29\ h = 4.66\times 10^3\ s</p>
@@ -132,13 +147,6 @@
             <p class="Answer">Since the hiker returns to her starting point (<span class="TeX">\va{d}_f = \va{d}_i</span>), the displacement will be zero and the average velocity will therefore be zero as well!</p>
         </ol></li>
 
-</ol>
-<!-- </div></section>
-
-<section class="Post" data-show="1" data-answers="1" data-action="assign"> -->
-<h3>Practice</h3>
-<ol>
-
 <li>A car drives from Sherwood Park to Calgary, a displacement of 285 km [south], in 3.25 hours.
 <ol type="a">
     <li>What is the car’s average velocity?</li>
@@ -155,10 +163,11 @@
 <li>How much time would it take a cyclist to ride 25.0 km if they maintain an average speed of 6.25 m/s?</li>
 <div class="Answer">
     <p class="TeX">v = \frac{\Delta d}{\Delta t}</p>
-    <p>Multiply both sides by <span class="TeX">\Delta t</span>:</p>
+    <p>The algebra is the same as #1:</p>
+    <!-- <p>Multiply both sides by <span class="TeX">\Delta t</span>:</p>
     <p data-cue="prev" class="TeX">v\Delta t = \Delta d</p>
     <p>Divide both sides by <span class="TeX">v</span> and evaluate. Be sure to change km to m:</p>
-    <p data-cue="prev" class="TeX">\Delta t = \frac{\Delta d}{v}</p>
+    <p data-cue="prev" class="TeX">\Delta t = \frac{\Delta d}{v}</p> -->
     <p class="TeX">\Delta t = \frac{\Delta d}{v} = \rm \frac{25000\ m}{6.25\ m/s} = 4000\ s = 1.11\ h</p>
 </div>
 
@@ -174,15 +183,49 @@
     <p class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t} = \rm \frac{+1000\ m}{3000\ s} = +0.333\ m/s</p>
 </div>
 
-<li>A long-distance runner maintains an average speed of 12.0 km/h while training. If she runs for 85.0 min, what distance did she cover?</li>
+<li><ol type="a">
+<li>A cyclist maintains a steady velocity of 25.2 km/h [north] on a long, straight road while training. If she rides for 80.0 minutes, what was her total displacement?</li>
 <div class="Answer">
     <p>Convert to standard SI units:</p>
-    <p class="TeX">v = \rm{12.0\ \frac{km}{h}\ \left(\frac{10^3\ m}{km}\right) \left(\frac{h}{3600\ s}\right) = 3.33\ m/s}</p>
-    <p class="TeX">\Delta t = \rm{85.0\ min\ \left(\frac{60\ s}{min}\right) = 5100\ s}</p>
+    <p class="TeX">\va{v} = \rm +25.2\ \frac{km}{h}\ \left(\frac{10^3\ m}{km}\right) \left(\frac{h}{3600\ s}\right) = +7.00\ m/s</p>
+    <p class="TeX">\Delta t = \rm 80.0\ min\ \left(\frac{60\ s}{min}\right) = 4800\ s</p>
     <p>Rearrange the speed equation to isolate the distance:</p>
-    <p class="TeX">v = \frac{\Delta d}{\Delta t}</p>
-    <p class="TeX">\Delta d = v \Delta t = \rm{3.33\ m/s\cdot 5100\ s = 1.70\times 10^4\ m = 17.0\ km}</p>
+    <p class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
+    <p class="TeX">\Delta\va{d} = \va{v} \Delta t = \rm{+7.00\ m/s\cdot 4800\ s = +3.36\times 10^4\ m = 33.6\ km\ [north]}</p>
 </div>
+
+<li>Recalling that the velocity tells us here displacement <em>per second</em>, complete the following table.
+<table class="Center TD6 Two Top">
+    <tr><th class="NoBold"><span class="TeX">t</span> / min</th><th class="NoBold"><span class="TeX">\va{d}</span> / km</th></tr>
+    <tr><td>0.0</td><td>0.0</td></tr>
+    <tr><td>10.0</td><td></td></tr>
+    <tr><td>20.0</td><td></td></tr>
+    <tr><td>30.0</td><td></td></tr>
+    <tr><td>40.0</td><td></td></tr>
+    <tr><td>50.0</td><td></td></tr>
+    <tr><td>60.0</td><td></td></tr>
+    <tr><td>70.0</td><td></td></tr>
+    <tr><td>80.0</td><td></td></tr>
+</table>
+</li>
+<div class="Answer">
+    <p>We can calculate the displacement over each 10.0-minute (600 seconds) interval...</p>
+    <p class="TeX">\Delta\va{d} = \va{v}\Delta t = \rm +7.00\ m/s\cdot 600\ s = +4200\ m = +4.20\ km</p>
+    <p>Because the velocity is steady, the cyclist’s position changes by +4.20 km every 10.0 minutes...</p>
+<table class="Center TD6 Two">
+    <tr><th class="NoBold"><span class="TeX">t</span> / min</th><th class="NoBold"><span class="TeX">\va{d}</span> / km</th></tr>
+    <tr><td>0.0</td><td>0.0</td></tr>
+    <tr><td>10.0</td><td class="Reveal">+4.20</td></tr>
+    <tr><td>20.0</td><td class="Reveal">+8.40</td></tr>
+    <tr><td>30.0</td><td class="Reveal">+12.6</td></tr>
+    <tr><td>40.0</td><td class="Reveal">+16.8</td></tr>
+    <tr><td>50.0</td><td class="Reveal">+21.0</td></tr>
+    <tr><td>60.0</td><td class="Reveal">+25.2</td></tr>
+    <tr><td>70.0</td><td class="Reveal">+29.4</td></tr>
+    <tr><td>80.0</td><td class="Reveal">+33.6</td></tr>
+</table>
+</div>
+</ol></li>
 
 <li>A runner in a 15.0-kilometre race has a goal of finishing in 64.0 minutes. At the 5.00 km mark of the course, his time is 24.2 minutes.<ol type="a">
     <li>Calculate the runner’s average speed for the first 5.00 kilometres.</li>
@@ -212,15 +255,15 @@
         <p class="TeX">v = \frac{\Delta d}{\Delta t} = \rm{\frac{15000\ m}{3840\ s} = 3.91\ m/s}</p>
     </div>
 
-    <li>Do your answers seem reasonable?</li>
+    <li>Do your answers seem reasonable? Explain.</li>
     <p class="Answer">This seems like a reasonable speed; 4 m/s means the runner covers 100 metres every 25 seconds. Also, the overall average is between the the two interval averages.</p>
 </ol></li>
-<!-- </ol>
-</div></section>
 
-<section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Review</h3><div class="Collapse">
-<ol> -->
+</ol>
+</section>
+
+<section class="Post" data-show="9999" data-action="summary">
+<ol>
 <li><ol type="a">
     <li>Give the mathematical definition of <em class="Defn">velocity</em> and explain what this definition means.</li>
     <div class="Answer">
@@ -240,12 +283,14 @@
 </ol>
 </section>
 
+<section class="Post" data-show="1" data-action="handouts">
+<div class="json">[
+    ["Lesson Handout", "1Xb-dAOjkfpffsISYwuNW0J1L82CAEkFT"]
+]</div>
+</section>
+
 <script type="text/javascript">
 
-page({title: "Velocity & Speed", s: "2028.1.1", a: 1, handou: "",
-    svg2: [
-        ["#Graph1", "p20/kin/img/graph", "bike"],
-    ],
-});
+page({svg2: [["#Graph1", "p20/kin/img/graph", "bike"]]});
 
 </script>
