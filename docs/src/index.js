@@ -536,6 +536,7 @@ page.icon.map = {
     ps: "https://powerschool.eips.ca/favicon-196x196.png",
     python: "https://www.python.org/static/favicon.ico",
     code: "vscode.svg",
+    desmos: "https://www.desmos.com/assets/img/apps/graphing/favicon.ico",
     gdrv: "https://upload.wikimedia.org/wikipedia/commons/1/16/Google_Drive_Logo_05.2026.png",
     handouts: "https://upload.wikimedia.org/wikipedia/commons/1/16/Google_Drive_Logo_05.2026.png",
     gdoc: "https://upload.wikimedia.org/wikipedia/commons/8/84/Google_Docs_Logo_05.2026.png",
@@ -860,7 +861,6 @@ $(() => {
             else {
                 if (code == "ArrowLeft") page.jump(-1);
                 else if (code == "ArrowRight") page.jump(1);
-                console.log(ev);
             }
         }
     });

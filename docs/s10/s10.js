@@ -28,7 +28,10 @@ page.cal.s10 = [ // Calendar items
     ["2026.12.9", "Lab: Leaf Tissues", {attr: {"data-feed": "s10/bio/bio3/spec@post=handouts"}}],
     ["2026.12.4", "Quiz: Cells & Transport", {attr: {class: "Bold"}}],
     ["2026.12.11", "Quiz: Plant Systems", {attr: {class: "Bold"}}],
-    ["2026.12.17", "Unit Exam: Biology", {attr: {class: "Bold"}}],
+    ["2026.12.14", "Project: Stem Cells", {attr: {"data-feed": "s10/bio"}}],
+    ["2026.12.17", "Lab: Food Energy", {attr: {"data-feed": "s10/clim/clim1/heatcap@post=handouts"}}],
+    ["2026.12.18", "Unit Exam: Biology", {attr: {class: "Bold"}}],
+    ["2027.1.13", "Unit Exam: Climate", {attr: {class: "Bold"}}],
     ["2027.1.28", "Final Exam", {attr: {class: "Bold"}}],
 ];
 
@@ -127,16 +130,16 @@ _({page: "sys", title: "Plant Control Systems", data: {s: "2026.12.10", a: "2026
 { // Heat & Climate
 home.item("s10/clim", {page: "clim1", icon: "earth", title: "Part 1: #Heat & Climate", data: {cal: false}});
 _ = d => home.item("s10/clim/clim1", d);
-_({page: "heatcap", title: "Heat Capacity"});
-_({page: "latent", title: "Latent Heat"});
-_({page: "transfer", title: "Heat Transfer"});
-_({page: "budget", title: "Earth’s Energy Budget"});
+_({page: "heatcap", title: "Heat Capacity", data: {s: "2026.12.15", a: "2026.12.16"}});
+_({page: "latent", title: "Latent Heat", data: {s: "2026.12.16", a: "2026.12.17"}});
+_({page: "transfer", title: "Heat Transfer", data: {s: "2027.1.4", a: "2027.1.5"}});
+_({page: "budget", title: "Earth’s Energy Budget", data: {s: "2027.1.5", a: "2027.1.6"}});
 }
 
 { // Climate & Biomes
 home.item("s10/clim", {page: "clim2", icon: "earth", title: "Part 2: #Climate & Biomes", data: {cal: false}});
 _ = d => home.item("s10/clim/clim2", d);
-_({page: "graph", title: "Climatographs"});
-_({page: "biome", title: "Biomes"});
-_({page: "ncc", title: "Natural Climate Change"});
+_({page: "graph", title: "Climatographs", data: {s: "2027.1.6", a: "2027.1.7"}});
+_({page: "biome", title: "Biomes", data: {s: "2027.1.8", a: "2027.1.11"}});
+_({page: "ncc", title: "Natural Climate Change", data: {s: "2027.1.11", a: "2027.1.12"}});
 }

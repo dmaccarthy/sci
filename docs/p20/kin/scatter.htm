@@ -1,3 +1,47 @@
+<section class="Post" data-show="2027.2.1" data-action="video" data-title="Video Lab" data-maintitle="Video Lab: Bouncing Ball">
+    <p class="BtnGrid">
+        <button data-icon="desmos" data-open="https://www.desmos.com/calculator/wum68ajubi">desmos.com</button>
+    </p>
+    <ul>
+        <li>Watch your video in full-screen mode for best resolution.</li>
+        <li>If the video quality is too poor to see the metre stick markings when viewed in a web browser, download the video and watch it using your computer’s video player instead.</li>
+        <li>The videos have been recorded in slow motion. You can use the video player controls to slow it down even more if necessary.</li>
+    </ul>
+
+    <p class="Center"><select id="BallDropVid">
+        <option>Choose Ball Type...</option>
+        <option>Basketball</option>
+        <option>Lacrosse Ball</option>
+        <option>Tennis Ball</option>
+        <option>Golf Ball</option>
+    </select></p>
+    <div data-yt="sbvlpW9zcTg"></div>
+    <div data-yt=""></div>
+    <div data-yt=""></div>
+    <div data-yt=""></div>
+    <script type="text/javascript">
+
+page.run(() => {
+    let sel = $("#BallDropVid");
+    let vid = sel.closest("section").find("div").hide();
+    sel.on("change", () => {
+        vid.hide();
+        let i = sel[0].options.selectedIndex;
+        if (i) $(vid[i - 1]).show();
+    });
+});
+
+    </script>
+
+    <!-- <p class="BtnGrid">
+        <button data-icon="video" data-gdrv="1dZt5bNDeUxKfeerc-addZjhSCdYzmbrv">Basketball</button>
+        <button data-icon="video" data-gdrv="">Lacrosse<br/>Ball</button>
+        <button data-icon="video" data-gdrv="">Tennis<br/>Ball</button>
+        <button data-icon="video" data-gdrv="">Golf<br/>Ball</button>
+    </p> -->
+
+</section>
+
 <section class="Post" data-action="slides">
 <p class="NoSpan" data-text-ref="@PP, pg. 872–874"></p>
 
@@ -304,8 +348,8 @@ page({svg2: [
 });
 
 page.run(() => {
+    if (!page.current()[1].post) page.show_post("slides");
     SVG2.qr("#QR_Desmos", 5, ["7121215211127","15131611112111151","113112113113213111311","1131115112511211311","1131113132431111311","1511214112121111151","711111111111111111117","0851521128","1311511461621","0131121111212113211331","412211221112421213","02121125213112261","0311222223322111212","411433211221111113","11222121131122212321","0233211113523114","13113131423111111211","011312221152112422","0161152214511111","0151215112211112132","13314211151253","1621211441221311","021111112113142131111111","0311121211621344","2211211133114163","081221311112231121","7124423111112111","1512223131121314","11311121122233621","113115221211323211","1131131131211553","151211245218","7152111341151"]);
 });
-
 
 </script>

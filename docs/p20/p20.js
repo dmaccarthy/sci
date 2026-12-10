@@ -1,6 +1,6 @@
 page.cal.p20 = [ // Calendar items
     // ["2027.2.1", "Classes Begin"],
-    ["2027.2.1", "Video Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/scatter@post=handouts"}}],
+    ["2027.2.1", "Video Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/scatter@post=video"}}],
     ["2027.2.3", "Lab: Rolling Ball", {attr: {"data-feed": "p20/kin/displ@post=handouts"}}],
     ["2027.2.9", "Position & Displacement (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
     ["2027.2.16", "Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/acc@post=handouts"}}],
