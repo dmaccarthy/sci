@@ -58,13 +58,14 @@
 <ul>
 	<li>For uniform motion, the <span class="TeX">\va{v}{\text -}t</span> graph must be <em>horizontal</em>. (From 4.0 to 8.0 seconds, the graph above shows a constant velocity of +24 m/s.)</li>
 	<li>A sloped graph (linear or curved) indicates accelerated motion. (From 0.0 to 4.0 seconds, the graph shows a velocity increasing from +8.0 to +24 m/s.</li>
-	<li>The <em>area</em> under any section of the graph indicates the object’s displacment during that time interval.</li>
-    <li>For uniform motion, we know the <span class="TeX">\va{d}{\text -}t</span> graph will be linear, so we only need two data points to draw the graph accurately.</li>
-    <li>For accelerated motion, the <span class="TeX">\va{d}{\text -}t</span> graph will be curved; an accurate graph requires many data points.</li>
-    <li>We can “slice” each of the sections of the <span class="TeX">\va{v}{\text -}t</span> graph into many trapezoids; the narrower the slices, the more data points we will have and the more accurate our graph will be.</li>
+	<li>The <em>area</em> under any section of the graph indicates the object’s displacment during that time interval:
+    <p class="TeX">\Delta\va{d} = \va{v}_{avg}\Delta t</p></li>
+    <li>For uniform motion (between <span class="TeX">t</span> = 4.0 s and <span class="TeX">t</span> = 8.0 s) we know the <span class="TeX">\va{d}{\text -}t</span> graph will be linear, so we only need two data points to draw the graph accurately.</li>
+    <li>For accelerated motion (between <span class="TeX">t</span> = 0.0 s and <span class="TeX">t</span> = 4.0 s) the <span class="TeX">\va{d}{\text -}t</span> graph will be curved; an accurate graph requires many data points.</li>
+    <li>We can “slice” this section of the <span class="TeX">\va{v}{\text -}t</span> graph into many trapezoids; the narrower the slices, the more data points we will have and the more accurate our curved graph will be.</li>
 </ul>
-<table class="TD6 Two Center Bottom">
-    <tr data-cue="wait"><td>Interval / s</td><td>Displacement / m</td></tr>
+<table class="TD8 Two Center Bottom">
+    <tr data-cue="wait"><td>Interval<br/><span class="TeX">\Delta t</span> / s</td><td>Displacement<br/><span class="TeX">\Delta\va{d}</span> / m</td></tr>
     <tr data-cue="wait"><td>0.0 ... 1.0</td><td>+10</td></tr>
     <tr data-cue="wait"><td>1.0 ... 2.0</td><td>+14</td></tr>
     <tr data-cue="wait"><td>2.0 ... 3.0</td><td>+18</td></tr>
@@ -74,9 +75,20 @@
 <ul>
     <li>The <em>base</em> of the trapezoid must be the axis; if the graph includes negative velocities, the areas of any sections below the axis are counted as negative.</li>
     <li>If the graph includes negative velocities, do not use the <em>bottom</em> of the graph to construct your trapezoids!</li>
-	<li>To calculate and/or graph the <em>position</em> versus time, we need to keep a running total of the areas. The position after 2.0 seconds is equal to the total of the displacements during the first and second seconds.</li> 
-    <li>See the <span class="TeX">\va{d}{\text -}t</span> graph at <a href="https://www.desmos.com/calculator/gfplshebsc" target="Desmos2">desmos.com</a>.</li>
+	<li>To calculate and/or graph the <em>position</em> versus time, we need to keep a running total of the areas. The position after 2.0 seconds is equal to the total of the displacements during the first and second seconds.</li>
+    <!-- <li>See the <span class="TeX">\va{d}{\text -}t</span> graph at <a href="https://www.desmos.com/calculator/gfplshebsc" target="Desmos2">desmos.com</a>.</li> -->
 </ul>
+<table class="TD8 Two Center Bottom">
+    <tr data-cue="wait"><td>Time<br/><span class="TeX">t</span> / s</td><td>Position<br/><span class="TeX">\va{d}</span> / m</td></tr>
+    <tr data-cue="wait"><td>0.0</td><td>0.0</td></tr>
+    <tr data-cue="wait"><td>1.0</td><td>+10</td></tr>
+    <tr data-cue="wait"><td>2.0</td><td>+24</td></tr>
+    <tr data-cue="wait"><td>3.0</td><td>+42</td></tr>
+    <tr data-cue="wait"><td>4.0</td><td>+64</td></tr>
+    <tr data-cue="wait"><td>8.0</td><td>+160</td></tr>
+</table>
+<p class="Center"><svg id="Slice" class="s16"></svg></p>
+
 </section>
 
 </section>
@@ -220,9 +232,17 @@
 </ol>
 </section>
 
+<section class="Post" data-show="1" data-action="handouts">
+<div class="json">[
+    ["Basketball Lab", "19kf3sy7nBQO8kbweRX-3y1t8scpcu7BW"],
+    ["Lesson Handout", ""]
+]</div>
+</section>
+
 <script type="text/javascript">
 
 page({svg2: [
+    ["#Slice", "p20/kin/img/graph", "slice"],
     ["#Bike1", "p20/kin/img/bike", "bike"],
     ["#Bike2", "p20/kin/img/graph", "bike"],
     ["#Graph_dt", "p20/kin/img/graph", "dt"],

@@ -38,7 +38,7 @@ _ = d => home.item("p20/kin", d);
 _({page: "scatter", title: "Scatter Plots & Slope", data: {s: "2027.2.1", cal: "2027.2.2", a: "2027.2.3"}});
 _({page: "displ", title: "Position & Displacement", data: {s: "2027.2.8", a: "2027.2.10"}});
 _({page: "algebra", title: "Algebra", data: {s: "2027.2.10", a: "2027.2.11"}});
-_({page: "vel", title: "Velocity & Speed", data: {s: "2026.2.11", a: "2027.2.12"}});
+_({page: "vel", title: "Velocity & Speed", data: {s: "2027.2.11", a: "2027.2.12"}});
 _({page: "graph", title: "Motion Graphs", data: {s: "2027.2.12", a: "2027.2.16"}});
 _({page: "sciNot", title: "Significant Digits & Scientific Notation", data: {s: "2027.2.17", a: "2027.2.18"}});
 _({page: "acc", title: "Acceleration", data: {s: "2027.2.18", a: "2027.2.19"}});

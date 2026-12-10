@@ -1,6 +1,6 @@
 scripts.cache["p20/kin/img/graph"] = {
 
-bike: (sel) => {
+bike: sel => {
     let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 4, -6, 8], grid: [0.5, 1], margin: [54, 10, 10, 10]});
 
     let opt = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
@@ -16,7 +16,7 @@ bike: (sel) => {
     svg.$.find("g.TicksX g.Zero").remove();
 },
 
-dt: (sel) => {
+dt: sel => {
     let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 10, 0, 50], grid: [1, 5], margin: [32, 2, 2, 2]});
     let g = svg.group("sans", 18);
     g.text("Time / s", [10, "8", "br"]);
@@ -33,7 +33,7 @@ dt: (sel) => {
     svg.click_toggle(6, 1, null, 1, true);
 },
 
-vt: (sel) => {
+vt: sel => {
     let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 8, 0, 28], grid: [0.5, 2], margin: [56, 10, 26, 12]});
 
     let opt = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
@@ -71,7 +71,7 @@ vt: (sel) => {
 
 },
 
-elevator: (sel) => { // Motion of an elevator d-t graph
+elevator: sel => { // Motion of an elevator d-t graph
     let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 10, 0, 50], grid: [1, 5], margin: [56, 10, 28, 12]});
     let opt = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
     svg.ticks({x: [0, 11, 2], ...opt});
@@ -84,7 +84,7 @@ elevator: (sel) => { // Motion of an elevator d-t graph
     svg.$.on("click", () => g.fadeToggle());
 },
 
-skydive: (sel) => { // Motion of an skydiver v-t graph
+skydive: sel => { // Motion of an skydiver v-t graph
     let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 15, -50, 0], grid: [1, 5], margin: [60, 12, 10, 32]});
     let opt = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
     svg.ticks({x: [3, 16, 3], ...opt});
@@ -101,6 +101,25 @@ skydive: (sel) => { // Motion of an skydiver v-t graph
     g.plot({x: t, y: v}, "5").css("#0065fe", "black@1");
     g = g.$.hide();
     svg.$.on("click", () => g.fadeToggle());
+},
+
+slice: sel => {
+    // Data
+    let t = new RArray(0, 1, 2, 3, 4, 8);
+    let d = new RArray(0, 10, 24, 42, 64, 160);
+    // let v = new RArray(8, 12, 16, 20, 24, 24);
+    // let eq = lin_reg_xy(x, y).fn;
+    let eq = t => t < 4 ? t * (8 + 2 * t) : 64 + 24 * (t - 4);
+
+    // Graph
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 8, 1], [0, 180, 20]],
+        grid: [0.5, 10], scale: [52, 1.6], margin: [64, 12, 60, 12],
+        titles: [["Time / s", "-32"], ["Position / m", "-44"]],
+        plot: [{x: t, y: d, args: ["5"]}],
+        loci: [{func: eq}],
+    });
+
 },
 
 };
