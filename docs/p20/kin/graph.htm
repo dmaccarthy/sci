@@ -93,47 +93,73 @@
 
 </section>
 
-<section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Review</h3>
-<ol>
-    <li>Describe the shape of the <span class="TeX">\va{d} {\rm -} t</span> and <span class="TeX">\va{v} {\rm -} t</span> graphs for: (a) uniform motion, and (b) uniform accelerated motion.</li>
-    <div class="Answer">
-        <p>The <span class="TeX">\va{d} {\rm -} t</span> is <em>linear</em> and the <span class="TeX">\va{v} {\rm -} t</span> graph is <em>horizontal</em> for uniform motion.</p>
-        <p>The <span class="TeX">\va{d} {\rm -} t</span> is <em>parabolic</em> and the <span class="TeX">\va{v} {\rm -} t</span> graph is <em>linear</em> for uniform accelerated motion.</p>
-    </div>
-
-    <li>Explain the significance of the <em>slope</em> of: (a) a <span class="TeX">\va{d} {\rm -} t</span> graph, and (b) a <span class="TeX">\va{v} {\rm -} t</span> graph.</li>
-    <p class="Answer">The slope of the <span class="TeX">\va{d} {\rm -} t</span> graph tells us the velocity. The slope of the <span class="TeX">\va{v} {\rm -} t</span> graph tells us the acceleration.</p>
-</ol>
-
-<h3>Practice</h3>
+<section class="Post" data-show="1" data-answers="1" data-action="practice">
 <ol>
 <li>The graph below illustrates the motion of an elevator ascending inside a tall building.
 <p class="Caption">Motion of an Elevator: <span class="TeX">\va{d}</span><span class="NoBold"> vs. </span><span class="TeX">t</span></p>
-<p data-cue="none" class="Center"><svg id="Elevator" class="s16"></svg></p>
-    
+<p data-cue="none" class="Center"><svg id="Elevator" class="s16"></svg></p>   
 <ol type="a">
     <li>Based on the appearance of the graph, is the motion of the elevator uniform or accelerated? Explain.</li>
     <p class="Answer">Because the graph is curved, the motion must be accelerated.</p>
 
-    <li>Describe the motion of the elevator in terms of its position and velocity.</li>
-    <p class="Answer">The elevator is at rest (graph is horizontal) initially. It gains speed (graph becomes steeper) for the first 5.0 seconds, at which time it has moved 25.0 metres. It then begins to slow down (graph becomes less steep), coming to a stop after 10.0 seconds, having moved a total displacement of 50.0 metres.</p>
+    <li>Identify the time interval over which the elevator is speeding up. How do you know? What was the displacement of the elevator over this time interval?</li>
+    <div class="Answer">
+        <p>The graph is getting steeper from 0.0 to 5.0 seconds, indicating the elevator is speeding up. The displacement is:</p>
+        <p class="TeX">\Delta\va{d} = \va{d}_f - \va{d}_i = \rm (25 - 0.0)\ m = +25\ m</p>
+    </div>
+
+    <li>Identify the time interval over which the elevator is slowing down. How do you know? What was the displacement of the elevator over this time interval?</li>
+    <div class="Answer">
+        <p>The graph is getting less steep from 5.0 to 10.0 seconds, indicating the elevator is slowing. The displacement is:</p>
+        <p class="TeX">\Delta\va{d} = \va{d}_f - \va{d}_i = \rm (50 - 25)\ m = +25\ m</p>
+    </div>
+
+    <li>Do your answers to the previous two questions make sense? Explain.</li>
+    <p class="Answer">Yes! The elevator speeds up for the first half of the motion (25 metres in 5.0 seconds), and then slows down over the final half of the motion (another 25 metres in 5.0 seconds), completing a total ascent of 50 metres in 10.0 seconds.</p>
+
+    <p>Why must the graph be flat at the beginning and end of motion?</p>
+    <p class="Answer">The slope of the graph is the velocity and the velocity must be zero before the passengers can get on or off the elevator.</p>
 
     <li>At what time did the elevator have the greatest instantaneous velocity? How do you know?</li>
     <p class="Answer">The graph is steepest at 5.0 seconds.</p>
 
-    <li>Calculate the instantaneous velocity at the point you identified as having the greatest velocity.</li>
+    <li>Calculate the <em class="Defn">instantaneous velocity</em> at the point you identified as having the greatest velocity.</li>
     <div class="Answer">
-        <p>We can estimate the instantaneous velocity by calculating the slope between a point immediately before (4.5 s, 20 m) and immediately after (5.5 s, 30 m) the 5.0-second mark:</p>
-        <p class="TeX">\va{v} = \frac{\Delta \va{d}}{\Delta t}
-        = \rm{\frac{30\ m - 20\ m}{5.5\ s - 4.5\ s} = +10.0\ m/s}</p>
+        <p>We can estimate the instantaneous velocity by calculating the <em>slope</em> between a point immediately before (4.5 s, 20 m) and immediately after (5.5 s, 30 m) the 5.0-second mark:</p>
+        <p class="TeX">\va{v} = \frac{\Delta \va{d}}{\Delta t} = \rm{\frac{30\ m - 20\ m}{5.5\ s - 4.5\ s} = +10\ m/s}</p>
     </div>
 
-    <li>Calculate the average velocity of the elevator for the entire 10 seconds. Compare your answer for (d). Do these answers make sense? Explain.</li>
+    <li>Calculate the <em class="Defn">average velocity</em> of the elevator for the entire 10 seconds. Compare your answer for (d). Do these answers make sense? Explain.</li>
     <div class="Answer">
-        <p class="TeX">\va{v} = \frac{\Delta \va{d}}{\Delta t}
-        = \rm{\frac{50.0\ m}{10.0\ s} = +5.00\ m/s}</p>
-        <p>The elevator accelerates from 0 to 10 m/s and then slows back down to 0 m/s. It is reasonable that the average is halfway between 0 and 10 m/s.</p>
+        <p class="TeX">\va{v} = \frac{\Delta \va{d}}{\Delta t} = \rm{\frac{+50\ m}{10.0\ s} = +5.0\ m/s}</p>
+        <p>The elevator accelerates from 0.0 to +10 m/s and then slows back down to +0.0 m/s. It is reasonable that the average is halfway between 0.0 and +10 m/s.</p>
+    </div>
+
+    <li>Draw a graph of the <em>velocity</em> of the elevator as a function of time. Assume the slope of the graph remains constant for “speeding up” and the “slowing down” sections of the graph.</li>
+    <p class="Answer Center"><svg id="Elevator_vt"></svg></p>
+
+    <li>Calculate the area of the graph from 0.0 to 5.0 seconds, the area from 5.0 to 10.0 seconds, and the total area. What do you notice?</li>
+    <div class="Answer">
+        <p>The shape of the graph is triangular with a height of +10 m/s. Both triangles (speeding up and slowing sown) have bases of 5.0 seconds. Therefore, the two halves have the same area...</p>
+        <p class="TeX">A_{0\rightarrow 5} = A_{5\rightarrow 10} = \frac{b\cdot h}{2} = \rm \frac{5.0\ s\cdot (+10\ m/s)}{2} = +25\ m</p>
+        <p>The <em>total</em> area is therefore +50 m.</p>
+        <p>The areas that we calculated are equal to the displacements! The base of each triangle is the time interval, <span class="TeX">\Delta t</span>, and half of the height is the <em>average</em> velocity:</p>
+        <p class="TeX">A = b\cdot\frac{h}{2} = \Delta t \cdot \va{v}_{avg} = \Delta\va{d}</p>
+    </div>
+
+    <li>Calculate the area of the triangle from <span class="TeX">t</span> = 7.0 s to 10.0 s. Use the <span class="NoWrap"><span class="TeX">\va{d}</span>-<span class="TeX">t</span></span> graph to calculate the displacement from 7.0 s to 10.0 s.</li>
+    <div class="Answer">
+        <p class="TeX">A = \frac{b\cdot h}{2} = \rm \frac{3.0\ s\cdot (+6.0\ m/s)}{2} = +9.0\ m</p>
+        <p class="TeX">\Delta\va{d} = \va{d}_f - \va{d}_i = \rm (50 - 41)\ m = +9.0\ m</p>
+        <p class="TeX"></p>
+    </div>
+
+    <li>Calculate the area of the triangle from <span class="TeX">t</span> = 5.0 s to 7.0 s. Use the <span class="NoWrap"><span class="TeX">\va{d}</span>-<span class="TeX">t</span></span> graph to calculate the displacement from 5.0 s to 7.0 s.</li>
+    <div class="Answer">
+        <p>The graph is <b>not</b> a triangle this time, it is a <em>trapezoid</em>. The area of a trapezoid is the base multiplied by the <em>average</em> height.</p>
+        <p class="TeX">A = b\cdot\frac{h_1 + h_2}{2} = \rm (7.0 - 5.0)\ s\cdot\frac{(+10 +6.0\ m/s)}{2} = +16\ m</p>
+        <p class="TeX">\Delta\va{d} = \va{d}_f - \va{d}_i = \rm (41 - 25)\ m = +16\ m</p>
+        <p class="TeX"></p>
     </div>
 </ol>
 </li>
@@ -142,7 +168,7 @@
 <p class="Caption">Motion of a Skydiver: <span class="TeX">\va{v}</span><span class="NoBold"> vs. </span><span class="TeX">t</span></p>
 <p data-cue="prev" class="Center"><svg id="SkyDive" class="s20"></svg></p>
 <ol type="a">
-    <li>Tabulate the velocity in 3-second intervals (i.e. at 0, 3, 6 seconds, etc.)</li>
+    <li>Tabulate the velocity in 3-second intervals (i.e. at 0, 3, 6 seconds, etc.) It will be helpful to draw vertical line segments on the graph at these times to “slice” the graph into sections that are approximately triangular or trapezoidal.</li>
     <table data-cue="prev" class="Answer Two Center TD6 Top Bottom">
         <tr><th class="NoBold"><span class="TeX">t</span> / s</th><th class="NoBold"><span class="TeX">\va{v}</span> / (m/s)</th></tr>
         <tr><td>0.0</td><td>0</td></tr>
@@ -153,7 +179,7 @@
         <tr><td>15.0</td><td>–47</td></tr>
     </table>
 
-    <li>Estimate her displacement during each 3-second interval (i.e. from 0 to 3 seconds, from 3 to 6 seconds, etc.) by calculating the area under each section of the graph.</li>
+    <li>Estimate her displacement during each 3-second interval (i.e. from 0 to 3 seconds, from 3 to 6 seconds, etc.) by calculating the <em>area</em> under each section of the graph.</li>
     <div class="Answer">
     <p>For the first three seconds, the skydiver accelerates from 0 to –22 m/s for an average of –11 m/s. This gives a displacement of...</p>
     <p class="TeX">\Delta \va{d} = \va{v}_{\rm avg}\Delta t = \rm{-11\ m/s\cdot 3.0\ s = -33\ m}</p>
@@ -194,7 +220,7 @@
     <p><a href="https://www.desmos.com/calculator/cizjvpd4as" target="Desmos1">Graph</a></p>
     </div>
 
-    <li>Calculate the slope of each 3-second interval (i.e. from 0 to 3 seconds, from 3 to 6 seconds, etc.) What do you think this slope represents? Why do you think it changes?</li>
+    <li>Calculate the <em>slope</em> of each 3-second interval (i.e. from 0 to 3 seconds, from 3 to 6 seconds, etc.) What do you think this slope represents? Why do you think it changes?</li>
     <div class="Answer">
         <p>Slope is acceleration!</p>
         <p>0 to 3 seconds...</p><p class="TeX">\rm{\frac{-22\ m/s - 0.0\ m/s}{3.0\ s} = -7.3\ m/s^2}</p>
@@ -204,6 +230,49 @@
         <p>12 to 15 seconds...</p><p class="TeX">\rm{\frac{-47\ m/s - (-45\ m/s)}{3.0\ s} = -0.67\ m/s^2}</p>
     </div>
 </ol></li>
+
+<li>Students collected the following data by watching a video of a ball rolled up a ramp.
+<table class="Two Center TD6 Top">
+    <tr><th class="NoBold"><span class="TeX">t</span><br/>/ s</th><th class="NoBold"><span class="TeX">\va{d}</span><br/>/ m</th></tr>
+    <tr><td>0.00</td><td>0.30</td></tr>
+    <tr><td>0.20</td><td>0.99</td></tr>
+    <tr><td>0.40</td><td>1.45</td></tr>
+    <tr><td>0.60</td><td>1.69</td></tr>
+    <tr><td>0.80</td><td>1.70</td></tr>
+    <tr><td>1.00</td><td>1.49</td></tr>
+    <tr><td>1.20</td><td>1.05</td></tr>
+</table><ol type="a">
+    <li>Draw a graph of the position versus time.</li>
+
+    <li>Calcuate the instantaneous velocity of the ball for each time interval.</li>
+<table class="Two Center TD6 Top">
+    <tr><th class="NoBold"><span class="TeX">t</span><br/>/ s</th><th class="NoBold"><span class="TeX">\va{v}</span><br/>/ (m/s)</th></tr>
+    <tr><td>0.10</td><td></td></tr>
+    <tr><td>0.30</td><td></td></tr>
+    <tr><td>0.50</td><td></td></tr>
+    <tr><td>0.70</td><td></td></tr>
+    <tr><td>0.90</td><td></td></tr>
+    <tr><td>1.10</td><td></td></tr>
+</table>
+
+    <li>Draw a graph of the velocity versus time.</li>
+    <li>Calculate and <em>interpret</em> the slope of the graph.</li>
+</ol>
+</li>
+
+</ol>
+</section>
+
+<section class="Post" data-show="9999" data-action="summary">
+<ol>
+<!-- <li>Describe the shape of the <span class="TeX">\va{d} {\rm -} t</span> and <span class="TeX">\va{v} {\rm -} t</span> graphs for: (a) uniform motion, and (b) uniform accelerated motion.</li>
+<div class="Answer">
+    <p>The <span class="TeX">\va{d} {\rm -} t</span> is <em>linear</em> and the <span class="TeX">\va{v} {\rm -} t</span> graph is <em>horizontal</em> for uniform motion.</p>
+    <p>The <span class="TeX">\va{d} {\rm -} t</span> is <em>parabolic</em> and the <span class="TeX">\va{v} {\rm -} t</span> graph is <em>linear</em> for uniform accelerated motion.</p>
+</div>
+
+<li>Explain the significance of the <em>slope</em> of: (a) a <span class="TeX">\va{d} {\rm -} t</span> graph, and (b) a <span class="TeX">\va{v} {\rm -} t</span> graph.</li>
+<p class="Answer">The slope of the <span class="TeX">\va{d} {\rm -} t</span> graph tells us the velocity. The slope of the <span class="TeX">\va{v} {\rm -} t</span> graph tells us the acceleration.</p> -->
 
 <li><ol type="a">
 <li>Define <em class="Defn">uniform motion</em> and describe the appearance of the <span class="TeX">\va{d}{\text -}t</span> and <span class="TeX">\va{v}{\text -}t</span> graphs for this type of motion.</li>
@@ -218,7 +287,7 @@
 <p class="Answer">The rise is the displacement and the run is the time, so the slope will be the velocity.</p>
 
 <li><ol type="a">
-<li>Explain what average and instantaneous velocity mean.</li>
+<li>Explain what <em>average</em> and <em>instantaneous</em> velocity mean.</li>
 <p class="Answer">A quantity is instantaneous when it is calculated over a very short time interval, while an average velocity means calculated over an extended time interval (during which the instantaneous velocity may be changing).</p>
 
 <li>Explain how to estimate the instantaneous velocity from a graph or data table, and why it is not possible to calculate it exactly.</li>
@@ -248,6 +317,7 @@ page({svg2: [
     ["#Graph_dt", "p20/kin/img/graph", "dt"],
     ["#Graph_vt", "p20/kin/img/graph", "vt"],
     ["#Elevator", "p20/kin/img/graph", "elevator"],
+    ["#Elevator_vt", "p20/kin/img/graph", "elevator_vt"],
     ["#SkyDive", "p20/kin/img/graph", "skydive"],
 ]});
 

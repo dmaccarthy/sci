@@ -71,17 +71,41 @@ vt: sel => {
 
 },
 
-elevator: sel => { // Motion of an elevator d-t graph
-    let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 10, 0, 50], grid: [1, 5], margin: [56, 10, 28, 12]});
-    let opt = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
-    svg.ticks({x: [0, 11, 2], ...opt});
-    svg.ticks({y: [0, 51, 10], ...opt});
-    let g = svg.group("sans", 18);
-    g.text("Time / s", [10, "8", "br"]);
-    g.text("Position / m", ["-32", 25, "b"], 90);
-    svg.locus(t => t <= 5 ? t * t : 50 - (10 - t) * (10 - t), [0, 10]).css("none", "#0065fe@2");
-    g = css(svg.line([2.5, 0], [7.5, 50]), "red@1").hide();
+elevator: sel => {
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 10, 2], [0, 50, 10]],
+        grid: [1, 5], size: [480, 360], margin: [60, 12, 56, 12],
+        titles: [["Time / s", "-32"], ["Position / m)", "-36"]],
+        loci: [{func: t => t < 5 ? t * t : 25 + (t - 5) * (15 - t)}],
+    });
+    let g = css(svg.line([2.5, 0], [7.5, 50]), "red@1").hide();
     svg.$.on("click", () => g.fadeToggle());
+},
+
+elevator_vt: sel => {
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 10, 2], [0, 12, 2]],
+        grid: [1, 1], size: [480, 360], margin: [60, 12, 56, 12],
+        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        loci: [{points: [[0, 0], [5, 10]]}, {points: [[5, 10], [10, 0]]}],
+    });
+    let g = svg.group("none@", "#0065fe40");
+    g.$.insertBefore(svg.$.find("g.Loci"));
+    g.poly([[7, 0], [7, 6], [10, 0]], 1).addClass("Toggle2");
+    g.poly([[7, 0], [7, 6], [5, 10], [5, 0]], 1).addClass("Toggle3");
+    css(g.poly([[0, 0], [5, 0], [5, 10]], 1), "#ff000040", ".Toggle0");
+    g.poly([[10, 0], [5, 0], [5, 10]], 1).addClass("Toggle1");
+    svg.$.find(".Toggle0, .Toggle1, .Toggle2, .Toggle3").hide();
+
+    let t = click_cycle.toggle;
+    click_cycle(svg.element, 0,
+        () => {t(svg, false, 0, 1, 2, 3)},
+        () => {t(svg, true, 0)},
+        () => {t(svg, true, 1)},
+        () => {t(svg, false, 0, 1); t(svg, true, 2)},
+        () => {t(svg, false, 2); t(svg, true, 3)},
+    );
+
 },
 
 skydive: sel => { // Motion of an skydiver v-t graph
@@ -107,14 +131,12 @@ slice: sel => {
     // Data
     let t = new RArray(0, 1, 2, 3, 4, 8);
     let d = new RArray(0, 10, 24, 42, 64, 160);
-    // let v = new RArray(8, 12, 16, 20, 24, 24);
-    // let eq = lin_reg_xy(x, y).fn;
     let eq = t => t < 4 ? t * (8 + 2 * t) : 64 + 24 * (t - 4);
 
     // Graph
-    let svg = SVG2.graph(sel, {
+    SVG2.graph(sel, {
         ticks: [[0, 8, 1], [0, 180, 20]],
-        grid: [0.5, 10], scale: [52, 1.6], margin: [64, 12, 60, 12],
+        grid: [0.5, 10], size: [480, 360], margin: [64, 12, 60, 12],
         titles: [["Time / s", "-32"], ["Position / m", "-44"]],
         plot: [{x: t, y: d, args: ["5"]}],
         loci: [{func: eq}],

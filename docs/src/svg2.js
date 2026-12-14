@@ -1798,8 +1798,10 @@ static graph(sel, opt) {
         lrbt = [x[0], x[1], y[0], y[1]];
     }
     let grid = opt.grid;
-    let scale = opt.scaleX ? new RArray(grid[0], 1 / grid[1]).times(opt.scaleX) : opt.scale;
-    let svg = new SVG2(sel, {scale: scale, lrbt: lrbt, grid: grid, margin: opt.margin});
+    let size = {}
+    if (opt.size) size.size = opt.size;
+    else size.scale = opt.scaleX ? new RArray(grid[0], 1 / grid[1]).times(opt.scaleX) : opt.scale;
+    let svg = new SVG2(sel, {lrbt: lrbt, grid: grid, margin: opt.margin, ...size});
     let [x0, x1, y0, y1] = svg.lrbt;
     svg.ticks_xy(...ticks);
     if (opt.titles) {
