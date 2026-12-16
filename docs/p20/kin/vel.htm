@@ -35,6 +35,10 @@
         <li>The graph has a constant slope.</li>
         <li>The velocity is constant.</li>
         <li>The position changes by the same amount in equal amounts of time.</li>
+        <li>An upward sloping line means a velocity in the positive direction.</li>
+        <li>An downward sloping line means a velocity in the negative direction.</li>
+        <li>A horizontal line means a velocity of zero.</li>
+        <li>A steeper line means a faster speed.</li>
     </ul>
 	<p>When the graph is curved, the motion is classified as <em class="Defn">accelerated motion</em>.</p>
     <ul>
@@ -42,6 +46,7 @@
         <li>The velocity is changing.</li>
         <li>The position changes by the different amounts in equal amounts of time.</li>
     </ul>
+    <p class="Center"><svg id="Graph_dt" class="s16"></svg></p>
 </section>
 
 <section class="Slide"><h3>Speed</h3>
@@ -291,6 +296,9 @@
 
 <script type="text/javascript">
 
-page({svg2: [["#Graph1", "p20/kin/img/graph", "bike"]]});
+page({svg2: [
+    ["#Graph1", "p20/kin/img/graph", "bike"],
+    ["#Graph_dt", "p20/kin/img/graph", "dt"],
+]});
 
 </script>

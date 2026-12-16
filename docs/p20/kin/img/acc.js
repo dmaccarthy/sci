@@ -92,4 +92,17 @@ apple: sel => {
     svg.$.on("click", () => p.fadeToggle());
 },
 
+cycle: sel => {
+    let t = 9.2 / 1.2;
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 8, 1], [0, 10, 1]],
+        grid: [0.5, 1], size: [480, 360], margin: [60, 12, 56, 12],
+        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        plot: [{x: [0, t], y: [9.2, 0], args: ["4"]}],
+        loci: [{points: [[0, 9.2], [t, 0]]}],
+    });
+    // let p = css(svg.poly([[0, 0], [0, 24.5], [2.5, 0]], 1), "#0065fe40").hide();
+    // svg.$.on("click", () => p.fadeToggle());
+},
+
 };
