@@ -1,9 +1,8 @@
 page.cal.p20 = [ // Calendar items
-    // ["2027.2.1", "Classes Begin"],
     ["2027.2.1", "Video Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/scatter@post=video"}}],
     ["2027.2.3", "Lab: Rolling Ball", {attr: {"data-feed": "p20/kin/displ@post=handouts"}}],
     ["2027.2.9", "Position & Displacement (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
-    ["2027.2.16", "Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/acc@post=handouts"}}],
+    ["2027.2.12", "Lab: Bouncing Ball", {attr: {"data-feed": "p20/kin/acc@post=handouts"}}],
     ["2027.2.22", "Uniform Accelerated Motion (cont’d)", {attr: {"data-feed": "p20/kin/displ"}}],
     ["2027.2.24", "Kinematics Quiz [Tentative]", {class: "Bold"}],
     // ["2027.6.17", "Exam Week Begins"],
@@ -39,10 +38,10 @@ _({page: "scatter", title: "Scatter Plots & Slope", data: {s: "2027.2.1", cal: "
 _({page: "displ", title: "Position & Displacement", data: {s: "2027.2.8", a: "2027.2.10"}});
 _({page: "algebra", title: "Algebra", data: {s: "2027.2.10", a: "2027.2.11"}});
 _({page: "vel", title: "Velocity & Speed", data: {s: "2027.2.11", a: "2027.2.12"}});
-_({page: "graph", title: "Motion Graphs", data: {s: "2027.2.12", a: "2027.2.16"}});
+_({page: "acc", title: "Acceleration", data: {s: "2027.2.16", a: "2027.2.17"}});
 _({page: "sciNot", title: "Significant Digits & Scientific Notation", data: {s: "2027.2.17", a: "2027.2.18"}});
-_({page: "acc", title: "Acceleration", data: {s: "2027.2.18", a: "2027.2.19"}});
-_({page: "uam", title: "Uniform Accelerated Motion", data: {s: "2027.2.19", a: "2027.2.23"}});
+_({page: "graph", title: "Motion Graphs", data: {s: "2027.2.18", a: "2027.2.19"}});
+_({page: "uam", title: "Uniform Accelerated Motion", data: {s: "2027.2.19", a: "2027.2.22"}});
 _({page: "rev", icon:"review", title: "Chapter Review", data: {cal: false}});
 }
 

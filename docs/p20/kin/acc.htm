@@ -104,103 +104,143 @@
 
 </section>
 
-<section class="Post" data-show="1" data-answers="1" data-action="assign">
-<h3>Review</h3>
+<section class="Post" data-show="1" data-answers="1" data-action="practice">
 <ol>
-    <li>A car accelerates from 50.0 km/h to 80.0 km/h in 4.00 seconds. Calculate the car’s acceleration. [Important: km/h is not the standard SI unit of velocity!]</li>
-    <div class="Answer">
-    <p>Given:</p>
-    <p data-cue="none" class="TeX">{\va{v}}_i = \rm{50.0\ km/h = 50.0 \frac{1000\ m}{3600\ s} = 13.889\ m/s}</p>
-    <p class="TeX">{\va{v}}_f = \rm{80.0\ km/h = 80.0 \frac{1000\ m}{3600\ s} = 22.222\ m/s}</p>
-    <p class="TeX">\Delta t = \rm{4.00\ s}</p>
-    <p>Solution:</p>
-    <p data-cue="prev" class="TeX">\va{a} = \frac{\Delta{\va{v}}}{\Delta t} = \rm{\frac{22.222\ m/s - 13.889\ m/s}{4.00\ s} = +2.08\ m/s^2}</p>
-    </div>
+    <li>A car accelerates from 54.0 km/h to 82.8 km/h in 4.00 seconds.<ol type="a">
+        <li>Convert the initial and final velocities to the standard SI unit.</li>
+        <div class="Answer">
+            <p class="TeX">\va{v}_i = \rm +54.0\ km/h\cdot\frac{1000\ m}{km}\cdot\frac{h}{3600\ s} = +15.0\ m/s</p>
+            <p class="TeX">\va{v}_f = \rm +82.8\ km/h\cdot\frac{1000\ m}{km}\cdot\frac{h}{3600\ s} = +23.0\ m/s</p>
+        </div>
 
-    <li>A soccer ball kicked straight up reaches its highest point in 2.50 seconds. Calculate the velocity with which the ball was kicked. Neglect the effects of air resistance.</li>
-    <div class="Answer">
-    <p>Given / Assumed:</p>
-    <p data-cue="none" class="TeX">\Delta t = \rm 2.50\ s</p>
-    <p class="TeX">\va{v}_f = \rm 0.00\ m/s</p>
-    <p class="TeX">\va{a} = \rm -9.81\ m/s^2</p>
-    <p>Isolate the initial velocity:</p>
-    <p data-cue="prev" class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
-    <p class="TeX">\va{a} \Delta t = \va{v}_f - \va{v}_i</p>
-    <p class="TeX">\va{a} \Delta t + \va{v}_i = \va{v}_f</p>
-    <p class="TeX">\va{v}_i = \va{v}_f - \va{a} \Delta t</p>
-    <p>Evaluate:</p>
-    <p data-cue="prev" class="TeX">\va{v}_i = \rm 0.00\ m/s - (-9.81\ m/s^2)\ 2.50\ s = +24.5\ m/s</p>
-    </div>    
-</ol>
+        <li>Calculate the car’s acceleration.</li>
+        <p class="TeX Answer">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t} = \rm  \frac{(+23.0 - 15.0)\ m/s}{4.00\ s} = +2.00\ m/s^2</p>
 
-<h3>Practice</h3>
-<ol>
-<li>An apple falls from a tree, beginning from rest and striking the ground with a downward velocity of 5.00 m/s.
-<ol type="a">
-    <li>Assuming that gravity is solely responsible for the apple’s acceleration, how long did it take the apple to fall?</li>
-    <div class="Answer">
-<p>Given:</p>
-<p class="TeX">{\va{v}}_i = \rm{0.00\ m/s}</p>
-<p class="TeX">{\va{v}}_f = \rm{-5.00\ m/s}</p>
-<p class="TeX">\va{a} = \rm{-9.81\ m/s^2}</p>
-
-<p>Solution: Rearrange the acceleration equation to isolate <span class="TeX">\Delta t</span>...</p>
-<p class="TeX">\va{a} = \frac{\Delta{\va{v}}}{\Delta t}</p>
-<p class="TeX">\va{a}\Delta t = {\va{v}}_f - {\va{v}}_i</p>
-<p class="TeX">\Delta t = \frac{{\va{v}}_f - {\va{v}}_i}{\va{a}}
-        = \rm{\frac{-5.00\ m/s - 0.00\ m/s}{-9.81\ m/s^2} = 0.510\ s}</p>
-    </div>
+        <li>Interpret the meaning of this number.</li>
+        <p class="Answer">The car’s velocity is changing by +2.00 m/s every second.</p>
     
-    <li>When the effects of air resistance are considered, would the acceleration be larger or smaller? Would the final velocity be faster or slower? Would the time increase or decrease? Justify your answers.</li>
-    <p class="Answer">Air resistance causes the apple to lose some of its energy so it will fall more slowly. This means the time will be larger and the final velocity and acceleration will be smaller.</p>
-</ol></li>
+        <li>Make a table of values for the car’s velocity versus time.</li>
+        <table class="Answer Two Center TD6">
+            <tr><th class="NoBold"><span class="TeX">t</span><br/>/ s</th><th class="NoBold"><span class="TeX">\va{v}</span><br/>/ (m/s)</th></tr>
+            <tr><td>0.00</td><td class="Reveal">+15.0</td></tr>
+            <tr><td>1.00</td><td class="Reveal">+17.0</td></tr>
+            <tr><td>2.00</td><td class="Reveal">+19.0</td></tr>
+            <tr><td>3.00</td><td class="Reveal">+21.0</td></tr>
+            <tr><td>4.00</td><td class="Reveal">+23.0</td></tr>
+        </table>
+
+        <li>Draw a graph of velocity versus time. (When graphing <span class="TeX">\va{v}</span> versus <span class="TeX">t</span>, always make sure your <span class="TeX">y</span>-axis includes zero.)</li>
+        <p class="Center Answer"><svg id="Car54"></svg></p>
+
+        <li>Calculate the slope of the graph. What does this signify?</li>
+        <div class="Answer">
+            <p class="TeX">{\rm slope} = \rm \frac{(23.0 - 15.0)\ m/s}{(4.00 - 0.00)\ s} = 2.00\ m/s^2</p>
+            <p>Slope is the acceleration!</p>
+        </div>
+
+        <li>Calculate the area under the graph (i.e. between the line and the <span class="TeX">x</span>-axis). What does this signify?</li>
+        <div class="Answer">
+            <p>The graph forms a trapezoid. The area of a trapezoid is the base multiplied by the <em>average</em> height:</p>
+            <p class="TeX">A = b\cdot\frac{h_1+h_2}{2} = \rm 4.00\ s\cdot\frac{(15.0 + 23.0)\ m/s}{2} = 76.0\ m</p>
+            <p>The “base” is the time, <span class="TeX">\Delta t</span>, and the “average height” is the average velocity, <span class="TeX">\va{v}_{avg}</span>. The product of average velocity and time is the car’s displacement.</p>
+        </div>
+    </ol></li>
+
+    <li>A soccer ball kicked straight up reaches its highest point in 2.50 seconds.<ol type="a">
+        <li>What is the final velocity of the ball at its highest point? [Hint: The highest point is where the velocity’s direction changes from “up” to “down”.</li>
+        <p class="Answer">The velocity is <em>zero</em> when it changes from + to –.</p>
+    
+        <li>Calculate the initial velocity with which the ball was kicked. Neglect the effects of air resistance.</li>
+        <div class="Answer">
+        <p>Given / Assumed:</p>
+        <p data-cue="none" class="TeX">\Delta t = \rm 2.50\ s</p>
+        <p class="TeX">\va{v}_f = \rm 0.00\ m/s</p>
+        <p class="TeX">\va{a} = \rm -9.81\ m/s^2</p>
+        <p>Isolate the initial velocity:</p>
+        <p data-cue="prev" class="TeX">\va{a} = \frac{\va{v}_f - \va{v}_i}{\Delta t}</p>
+        <p class="TeX">\va{a} \Delta t = \va{v}_f - \va{v}_i</p>
+        <p class="TeX">\va{a} \Delta t + \va{v}_i = \va{v}_f</p>
+        <p class="TeX">\va{v}_i = \va{v}_f - \va{a} \Delta t</p>
+        <p>Evaluate:</p>
+        <p data-cue="prev" class="TeX">\va{v}_i = \rm 0.00\ m/s - (-9.81\ m/s^2)\ 2.50\ s = +24.525\ m/s \approx +24.5\ m/s</p>
+        </div>
+
+        <li>Make a table of values for velocity versus time.</li>
+        <table class="Answer Two Center TD6">
+            <tr><th class="NoBold"><span class="TeX">t</span><br/>/ s</th><th class="NoBold"><span class="TeX">\va{v}</span><br/>/ (m/s)</th></tr>
+            <tr><td>0.00</td><td class="Reveal">+24.5</td></tr>
+            <tr><td>0.50</td><td class="Reveal">+19.6</td></tr>
+            <tr><td>1.00</td><td class="Reveal">+14.7</td></tr>
+            <tr><td>1.50</td><td class="Reveal">+9.79</td></tr>
+            <tr><td>2.00</td><td class="Reveal">+4.88</td></tr>
+            <tr><td>2.50</td><td class="Reveal">0.00</td></tr>
+        </table>
+
+        <li>Draw a graph of velocity versus time.</li>
+        <p class="Center Answer"><svg id="Soccer"></svg></p>
+    
+        <li>Calculate the height that the ball reaches (i.e. the displacement, which equals the area under the graph).</li>
+        <p class="TeX Answer">\Delta\va{d} = b\cdot\frac{h}{2} = \rm 2.50\ s\cdot\frac{(+24.525\ m/s)}{2} = +30.7\ m</p>
+    </ol></li>
+
+    <li>An apple falls from a tree, beginning from rest and striking the ground with a downward velocity of 5.00 m/s.
+    <ol type="a">
+        <li>Assuming that gravity is solely responsible for the apple’s acceleration, how long did it take the apple to fall?</li>
+        <div class="Answer">
+            <p>Given:</p>
+            <p class="TeX">{\va{v}}_i = \rm{0.00\ m/s}</p>
+            <p class="TeX">{\va{v}}_f = \rm{-5.00\ m/s}</p>
+            <p class="TeX">\va{a} = \rm{-9.81\ m/s^2}</p>
+
+            <p>Solution: Rearrange the acceleration equation to isolate <span class="TeX">\Delta t</span>...</p>
+            <p class="TeX">\va{a} = \frac{\Delta{\va{v}}}{\Delta t}</p>
+            <p class="TeX">\va{a}\Delta t = {\va{v}}_f - {\va{v}}_i</p>
+            <p class="TeX">\Delta t = \frac{{\va{v}}_f - {\va{v}}_i}{\va{a}} = \rm{\frac{-5.00\ m/s - 0.00\ m/s}{-9.81\ m/s^2} = 0.510\ s}</p>
+        </div>
+        
+        <li>When the effects of air resistance are considered, would the acceleration be larger or smaller? Would the final velocity be faster or slower? Would the time increase or decrease? Justify your answers.</li>
+        <p class="Answer">Air resistance causes the apple to lose some of its energy so it will fall more slowly. This means the time will be larger and the final velocity and acceleration will be smaller.</p>
+    
+        <li>Draw a graph of velocity versus time.</li>
+        <p class="Center Answer"><svg id="Apple"></svg></p>
+    </ol></li>
 
 <li>Traffic radar recorded data for a speeding car. A graph of the data is shown below.
-<div>
-    <p class="Caption">Motion of a Speeding Car: <span class="TeX">\va{v}</span><spa class="NoBold"> vs. </span><span class="TeX">t</span></p>
-    <p class="Center NoTop" data-cue="prev"><svg id="Radar" class="s16"></svg></p>
-</div>
+<p class="Caption">Motion of a Speeding Car: <span class="TeX">\va{v}</span><spa class="NoBold"> vs. </span><span class="TeX">t</span></p>
+<p class="Center NoTop" data-cue="prev"><svg id="Radar" class="s16"></svg></p>
 <ol type="a">
     <li>At what time did the speeding car begin to slow down?</li>
     <p class="Answer">According to the graph, the velocity remained constant for the first 3.0 seconds and then the car began to decelerate (i.e. accelerate in the negative direction).</p>
 
     <li>What was the car’s acceleration for the time interval over which it was slowing?</li>
     <div class="Answer">
+        <p>Given:</p>
+        <p class="TeX">{\va{v}}_i = \rm{+125\ km/h = +125\ \frac{1000\ m}{3600\ s} = +34.7222\ m/s}</p>
+        <p class="TeX">{\va{v}}_f = \rm{0.00\ m/s}</p>
+        <p class="TeX">\Delta t = \rm{8.00\ s - 3.00\ s = 5.00\ s}</p>
 
-<p>Given:</p>
-<p class="TeX">{\va{v}}_i = \rm{+125\ km/h = +125\ \frac{1000\ m}{3600\ s} = +34.7222\ m/s}</p>
-<p class="TeX">{\va{v}}_f = \rm{0.00\ m/s}</p>
-<p class="TeX">\Delta t = \rm{8.00\ s - 3.00\ s = 5.00\ s}</p>
-
-<p>Solution:</p>
-<p class="TeX">\va{a} = \frac{\Delta{\va{v}}}{\Delta t} = \rm{\frac{0.00\ m/s - 34.7222\ m/s}{5.00\ s} = -6.94\ m/s^2}</p>
+        <p>Solution:</p>
+        <p class="TeX">\va{a} = \frac{\Delta{\va{v}}}{\Delta t} = \rm{\frac{0.00\ m/s - 34.7222\ m/s}{5.00\ s} = -6.94\ m/s^2}</p>
     </div>
 
     <li>What was the car’s average acceleration for the entire 8.00-second time?</li>
-    <!-- <div class="Answer">
-<p>Given:</p>
-<p class="TeX">{\va{v}}_i = \rm{34.7222\ m/s}</p>
-<p class="TeX">{\va{v}}_f = \rm{0.00\ m/s}</p>
-<p class="TeX">\Delta t = \rm{8.00\ s}</p>
-
-<p>Solution:</p> -->
-<p class="TeX Answer">\va{a} = \frac{\Delta{\va{v}}}{\Delta t} = \rm{\frac{0.00\ m/s - 34.7222\ m/s}{8.00\ s} = -4.34\ m/s^2}</p>
-    <!-- </div> -->
+    <p class="TeX Answer">\va{a} = \frac{\Delta{\va{v}}}{\Delta t} = \rm{\frac{0.00\ m/s - 34.7222\ m/s}{8.00\ s} = -4.34\ m/s^2}</p>
 
     <li>Calculate the displacement of the car over the 8.00 seconds of the motion.</li>
     <div class="Answer">
+        <p>Rearrange the velocity equation to isolate <span class="TeX">\Delta \va{d}</span>...</p>
+        <p class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
+        <p class="TeX">\Delta\va{d} = \va{v}\Delta t</p>
 
-<p>Rearrange the velocity equation to isolate <span class="TeX">\Delta \va{d}</span>...</p>
-<p class="TeX">\va{v} = \frac{\Delta\va{d}}{\Delta t}</p>
-<p class="TeX">\Delta\va{d} = \va{v}\Delta t</p>
+        <p>For the first 3.00 seconds (uniform motion):</p>
+        <p class="TeX">\Delta\va{d} = \rm{+34.7222\ m/s\cdot 3.00\ s = +104\ m}</p>
+        <p>This is the area of the rectangle part of the graph.</p>
 
-<p>For the first 3.00 seconds (uniform motion):</p>
-<p class="TeX">\Delta\va{d} = \rm{+34.7222\ m/s\cdot 3.00\ s = +104\ m}</p>
+        <p>For the next 5.00 seconds (accelerated motion), use the <em>average</em> velocity:</p>
+        <p class="TeX">\Delta\va{d} = \rm{\frac{+34.7222\ m/s + 0.00\ m/s}{2}\cdot 5.00\ s = +86.8\ m}</p>
+        <p>This is the area of the triangle part of the graph.</p>
 
-<p>For the next 5.00 seconds (accelerated motion), use the <em>average</em> velocity:</p>
-<p class="TeX">\Delta\va{d} = \rm{\frac{+34.7222\ m/s + 0.00\ m/s}{2}\cdot 5.00\ s = +86.8\ m}</p>
-
-<p>The total displacement for both parts of the motion combined is +191 m.</p>
+        <p>The total displacement for both parts of the motion combined is +191 m.</p>
     </div>
 
 </ol></li>
@@ -289,6 +329,9 @@ page({svg2: [
     ["#Graph_vt", "p20/kin/img/acc", "vt"],
     ["#Graph_dt", "p20/kin/img/acc", "dt"],
     ["#Radar", "p20/kin/img/acc", "vt_radar"],
+    ["#Car54", "p20/kin/img/acc", "car54"],
+    ["#Soccer", "p20/kin/img/acc", "soccer"],
+    ["#Apple", "p20/kin/img/acc", "apple"],
 ]});
 
 </script>
