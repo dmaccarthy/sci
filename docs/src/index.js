@@ -836,7 +836,7 @@ $(() => {
         $("#Top, .NoPrint").remove();
         $("main").css("max-width", "100vw");
     }).on("afterprint", () => {
-        let h2 = $("<h2>").addClass("NoPrint Link").css({color: "red"}).html("[Exit Print View]");
+        let h2 = $("<h2>").attr({id: "ExitPrint"}).addClass("NoPrint").html("Exit Print View");
         h2.prependTo("body").on("click", () => location.reload());
     });
     w.on("keydown", ev => {

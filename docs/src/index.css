@@ -14,7 +14,7 @@ h2, h3 {break-after: avoid}
 body {
     font-family: "Noto Sans", "Open Sans", Oxygen, sans-serif;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 420;
     margin: 10px;
 }
 
@@ -100,9 +100,19 @@ body {font-size: 16px}
 
 }
 
-body:not(.Present) {
-    main {max-width: 960px}
+body:not(.Present) {main {max-width: 960px}}
+
+#ExitPrint {
+    color: white;
+    background-color: #0065fe;
+    padding: 4px;
+    margin: 0;
+    cursor: pointer;
+    position: fixed;
+    top: 8px;
+    right: 8px;
 }
+
 
 main {
 
