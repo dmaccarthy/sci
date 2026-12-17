@@ -14,7 +14,7 @@ _({page: "", icon: "lightbulb", title: "Electromagnetic Waves", data: {cal: fals
 _({page: "", icon: "microscope", title: "Optics", data: {cal: false}});
 _({page: "", icon: "xray", title: "Photons", data: {cal: false}});
 _({page: "", icon: "atom", title: "Atomic Physics", data: {cal: false}});
-_({page: "", icon: "nuke.webp", title: "Nuclear & Particle Physics", data: {cal: false}});
+_({page: "", icon: "nuke", title: "Nuclear & Particle Physics", data: {cal: false}});
 }
 
 { // Momentum
