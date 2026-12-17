@@ -34,15 +34,14 @@ dt: sel => {
 },
 
 vt_radar: sel => {
-    let svg = new SVG2(sel, {size: [480, 360], lrbt: [0, 8, 0, 140], grid: [0.5, 10], margin: [62, 12, 52, 12]});
-    let tick = {size: ["-6", 0], css: 15, label: 0, shift: "-8"};
-    svg.ticks({x: [0, 8.1, 1], ...tick});
-    svg.ticks({y: [0, 141, 20], ...tick});
-    let g = svg.group("sans", 18);
-    g.text("Time / s", [4, "-28", "t"]);
-    g.text("Velocity / (km/h)", ["-40", 70, "b"], 90);
-    css(svg.poly([[0, 125], [3, 125], [8, 0]]), "none", "#0065fe@2");
-    g = svg.group("#0065fe40", "none@");
+    let svg = SVG2.graph(sel, {
+        ticks: [[0, 8, 1], [0, 135, 25]],
+        grid: [0.5, 5], size: [480, 360], margin: [64, 10, 52, 2],
+        titles: ["Time / s", "Velocity / (km/h)"],
+        loci: [{points: [[0, 125], [3, 125], [8, 0]]}],
+    });
+
+    let g = svg.group("#0065fe40", "none@");
     g.poly([[0, 0], [0, 125], [3, 125], [3, 0]], 1).addClass("Toggle0").hide();
     g.poly([[3, 125], [3, 0], [8, 0]], 1).addClass("Toggle1").hide();
 
@@ -52,14 +51,13 @@ vt_radar: sel => {
         () => {t(svg, true, 0)},
         () => {t(svg, false, 0); t(svg, true, 1)},
     );
-
 },
 
 car54: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 4, 1], [0, 27, 3]],
-        grid: [0.25, 1], size: [480, 360], margin: [60, 12, 56, 12],
-        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        grid: [0.25, 1], size: [480, 360], margin: [62, 12, 54, 12],
+        titles: ["Time / s", "Velocity / (m/s)"],
         plot: [{x: [0, 1, 2, 3, 4], y: [15, 17, 19, 21, 23], args: ["4"]}],
         loci: [{points: [[0, 15], [4, 23]]}],
     });
@@ -70,8 +68,8 @@ car54: sel => {
 soccer: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 2.5, 0.5], [0, 27, 3], [{default: true, label: 1}, {default: true}]],
-        grid: [0.25, 1], size: [480, 360], margin: [60, 12, 56, 12],
-        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        grid: [0.25, 1], size: [480, 360], margin: [64, 14, 54, 12],
+        titles: ["Time / s", "Velocity / (m/s)"],
         plot: [{x: [0, 0.5, 1, 1.5, 2, 2.5], y: [24.5, 19.6, 14.7, 9.79, 4.88, 0], args: ["4"]}],
         loci: [{points: [[0, 24.5], [2.5, 0]]}],
     });
@@ -83,8 +81,8 @@ apple: sel => {
     let t = 5 / 9.81;
     let svg = SVG2.graph(sel, {
         ticks: [[0, 0.6, 0.1], [-6, 0, 1], [{default: true, label: 1, shift: "12", size: ["6", 0]}, {default: true}]],
-        grid: [0.1, 0.5], size: [480, 360], margin: [60, 14, 12, 28],
-        titles: [["Time / s", [0.6, "-6", "tr"]], ["Velocity / (m/s)", "-36"]],
+        grid: [0.1, 0.5], size: [480, 360], margin: [64, 14, 12, 28],
+        titles: [["Time / s", [0.6, "-6", "tr"]], "Velocity / (m/s)"],
         plot: [{x: [0, t], y: [0, -5], args: ["4"]}],
         loci: [{points: [[0, 0], [t, -5]]}],
     });
@@ -97,12 +95,12 @@ cycle: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 8, 1], [0, 10, 1]],
         grid: [0.5, 1], size: [480, 360], margin: [60, 12, 56, 12],
-        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        titles: ["Time / s", "Velocity / (m/s)"],
         plot: [{x: [0, t], y: [9.2, 0], args: ["4"]}],
         loci: [{points: [[0, 9.2], [t, 0]]}],
     });
-    // let p = css(svg.poly([[0, 0], [0, 24.5], [2.5, 0]], 1), "#0065fe40").hide();
-    // svg.$.on("click", () => p.fadeToggle());
+    let p = css(svg.poly([[0, 0], [0, 9.2], [t, 0]], 1), "#0065fe40").hide();
+    svg.$.on("click", () => p.fadeToggle());
 },
 
 };

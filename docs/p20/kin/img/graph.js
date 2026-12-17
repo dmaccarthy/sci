@@ -74,8 +74,8 @@ vt: sel => {
 elevator: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 10, 2], [0, 50, 10]],
-        grid: [1, 5], size: [480, 360], margin: [60, 12, 56, 12],
-        titles: [["Time / s", "-32"], ["Position / m)", "-36"]],
+        grid: [1, 5], size: [480, 360], margin: [62, 12, 54, 12],
+        titles: ["Time / s", "Position / m"],
         loci: [{func: t => t < 5 ? t * t : 25 + (t - 5) * (15 - t)}],
     });
     let g = css(svg.line([2.5, 0], [7.5, 50]), "red@1").hide();
@@ -85,8 +85,8 @@ elevator: sel => {
 elevator_vt: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 10, 2], [0, 12, 2]],
-        grid: [1, 1], size: [480, 360], margin: [60, 12, 56, 12],
-        titles: [["Time / s", "-32"], ["Velocity / (m/s)", "-36"]],
+        grid: [1, 1], size: [480, 360], margin: [62, 12, 54, 12],
+        titles: ["Time / s", "Velocity / (m/s)"],
         loci: [{points: [[0, 0], [5, 10]]}, {points: [[5, 10], [10, 0]]}],
     });
     let g = svg.group("none@", "#0065fe40");
@@ -137,7 +137,7 @@ slice: sel => {
     SVG2.graph(sel, {
         ticks: [[0, 8, 1], [0, 180, 20]],
         grid: [0.5, 10], size: [480, 360], margin: [64, 12, 60, 12],
-        titles: [["Time / s", "-32"], ["Position / m", "-44"]],
+        titles: ["Time / s", "Position / m"],
         plot: [{x: t, y: d, args: ["5"]}],
         loci: [{func: eq}],
     });

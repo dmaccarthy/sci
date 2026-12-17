@@ -1808,8 +1808,9 @@ static graph(sel, opt) {
         let t = svg.group(".Titles", "sans", 18);
         let i = 0;
         for (let x of opt.titles) {
-            if (!(x[1] instanceof Array)) {
-                let xnew = i % 2 ? [x[1], (y0 + y1) / 2, "b"] : [(x0 + x1) / 2, x[1], "t"];
+            if (typeof(x) == "string") x = [x, "-44"];
+            if (!(x[1] instanceof Array)) {//
+                let xnew = i % 2 ? [x[1], (y0 + y1) / 2, "b"] : [(x0 + x1) / 2, x[1], "b"];
                 x = [x[0], xnew, ...x.slice(2)];
                 if (i == 1 && x.length == 2) x.push(90);
             }
@@ -1824,7 +1825,7 @@ static graph(sel, opt) {
             if (p.points) {
                 let pts = p.points;
                 if (pts instanceof Function) pts = [[x0, pts(x0)], [x1, pts(x1)]];
-                css(g.line(...pts), ...style);
+                css(g.poly(pts), ...style);
             }
             else g.locus(p.func, p.param, p.args).css(...style);
         }

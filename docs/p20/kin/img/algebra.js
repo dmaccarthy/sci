@@ -4,7 +4,7 @@ cyclist: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 18, 2], [0, 9000, 1500]],
         grid: [1, 500], scale: [28, 0.04], margin: [88, 12, 60, 12],
-        titles: [["Speed / (m/s)", "-36"], ["Energy / J", "-64"]],
+        titles: ["Speed / (m/s)", ["Energy / J", "-64"]],
         loci: [
             {points: x => 8000, css: ["red@"]},
             {func: x => 32.5 * x * x, param: [0, root(18000/65)]},
@@ -22,7 +22,7 @@ pend: sel => {
     let svg = SVG2.graph(sel, {
         ticks: [[0, 0.28, 0.04], [0, 1, 0.2], opt],
         grid: [0.02, 0.05], scale: [1600, 400], margin: [68, 20, 60, 12],
-        titles: [["Length / m", "-36"], ["Time / s", "-44"]],
+        titles: ["Length / m", "Time / s"],
         loci: [
             {points: x => 0.75, css: ["red@"]},
             {func: x => 2 * pi * root(x/9.81), param: [0, 9.81 / sq(2 * pi)]},

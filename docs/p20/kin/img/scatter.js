@@ -9,10 +9,10 @@ wtLoss: (sel, tog) => {
     // Graph
     let svg = SVG2.graph(sel, {
         ticks: [[0, 30, 3], [78, 82, 1] /* options */],
-        grid: [1, 0.25], scaleX: 20, margin: [56, 12, 60, 12],
-        titles: [["Time / days", 77.6], ["Mass / kg", "-36"]], // Accepts 'theta' and 'css' arguments
-        plot: [{x: x, y: y, args: ["5"]}],                     // Accepts 'css'
-        loci: [{points: eq}],                                  // Accepts 'css' and 'func'/'param'/'args'
+        grid: [1, 0.25], scaleX: 20, margin: [62, 12, 58, 12],
+        titles: [["Time / days", 77.4], "Mass / kg"],    // Accepts 'theta' and 'css' arguments
+        plot: [{x: x, y: y, args: ["5"]}],               // Accepts 'css'
+        loci: [{points: eq}],                            // Accepts 'css' and 'func'/'param'/'args'
     });
 
     // Shift x-axis
