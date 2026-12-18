@@ -6,6 +6,7 @@
 //     return t / (24000 * 3600);
 // }
 
+let fix_date = d => typeof(d) == "string" ? d.replaceAll('.', '-') : d;
 
 function teacher() {
     return btoa(localStorage.getItem("teacher_code")) == teacher.code &&
@@ -73,7 +74,7 @@ async function cs_projects(prj) {
         for (let h of h3) {
             h = $(h);
             let s = h.attr("data-name");
-            if (s) s = new Date(dates[s]) < new Date();
+            if (s) s = new Date(fix_date(dates[s])) < new Date();
             if (s) {
                 none = false;
                 h.next("div").hide();
@@ -332,9 +333,9 @@ page.unpublish = art => {
     for (let post of art.find("[data-show]")) { // "section.Post[data-show]"
         post = $(post);
         let s = post.attr("data-show");
-        if (new Date(s == '1' ? page._data.s : s) > t) post.remove();
+        if (new Date(fix_date(s == '1' ? page._data.s : s)) > t) post.remove();
     }
-    let a = page._data.a;
+    let a = fix_date(page._data.a);
     if (a && new Date(a) > t) art.find(".Answer").remove();
     else for (let e of art.find("[data-answers]")) {
         e = $(e);
@@ -468,14 +469,14 @@ page.calendar = e => {
     for (let item of page.cal[crse]) { // Non-lesson items
         let a = [...item];
         if (a.length == 2) a.push({});
-        a[0] = new Date(a[0]);
+        a[0] = new Date(fix_date(a[0]));
         a.push(i++);
         cal.push(a);
     }
     for (let item of home._seq) if (item.split("/")[0] == crse) { // Lessons
         let node = home.find(item);
         let data = node.data;
-        let t = data ? (data.cal ? data.cal : data.s) : null;
+        let t = data ? fix_date(data.cal ? data.cal : data.s) : null;
         if (t && data.cal != false) {
             let a = [new Date(t), node.title, {f: "./#" + item}, i++];
             if (node.data) Object.assign(a[2], node.data);
@@ -495,8 +496,8 @@ page.calendar = e => {
     tr.append($("<th>").html("Description"));
     tbl = $("<tbody>").appendTo(tbl);
 
-    let old = x => (new Date(x[0]) - new Date())/3600000 < -18;
-    let show = teacher() ? x => 1 : x => new Date(x[0]) < new Date("9000");
+    let old = x => (new Date(fix_date(x[0])) - new Date())/3600000 < -18;
+    let show = teacher() ? x => 1 : x => new Date(fix_date(x[0])) < new Date("9000");
     let date = d => {
         let day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
         let mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
@@ -536,6 +537,7 @@ page.icon.map = {
     ps: "https://powerschool.eips.ca/favicon-196x196.png",
     python: "https://www.python.org/static/favicon.ico",
     code: "vscode.svg",
+    sal: "sal.webp",
     desmos: "https://www.desmos.com/assets/img/apps/graphing/favicon.ico",
     gdrv: "https://upload.wikimedia.org/wikipedia/commons/1/16/Google_Drive_Logo_05.2026.png",
     handouts: "https://upload.wikimedia.org/wikipedia/commons/1/16/Google_Drive_Logo_05.2026.png",
