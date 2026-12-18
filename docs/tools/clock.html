@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-ca">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clock</title>
+<link rel="shortcut icon" type="image/svg+xml" href="../media/rocket.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="../src/util.js?_v=20261202"></script>
+<script type="text/javascript" src="../src/math.js?_v=20261218"></script>
+<script type="text/javascript" src="../src/svg2.js?_v=20261218"></script>
+<style type="text/css">
+
+body {
+	text-align: center;
+	margin: 4px;
+}
+
+p {margin: 0}
+
+svg {
+	max-height: calc(100vh - 8px);
+	max-width: calc(100vw - 8px);
+}
+
+</style>
+<script type="text/javascript">
+
+function clock(sel) {
+	let css = SVG2.style;
+	let svg = new SVG2(sel, {scale: 256, lrbt: [-1, 1, -1, 1], margin: 2});
+	css(svg.circle(1), "#0065fe@3", "none");
+	let tick = svg.group("#0065fe@1");
+	let text = svg.group("sans", 28, "#0065fe");
+	for (let i=0;i<360;i+=6) {
+		let g = tick.group().config({theta: i});
+		g.line([0, 1], [0, 0.95]);
+	}
+	for (let i=1;i<13;i++) text.text(`${i}`, vec2d(0.86, 30 * (3 - i)));
+	let hr = svg.group();
+	let min = svg.group();
+	let sec = svg.group();
+	css(hr.line([0, -0.1], [0, 0.6]), "black@5");
+	css(min.line([0, -0.1], [0, 0.9]), "black@3");
+	css(sec.line([0, -0.1], [0, 0.92]), "red@1");
+	css(svg.circle(0.02), "red@1", "white");
+
+	svg.beforeupdate = function() {
+		let t = new Date();
+		let [h, m, s] = [t.getHours(), t.getMinutes(), t.getSeconds()];
+		m += s / 60;
+		h += m / 60;
+		sec.config({theta: -6 * s});
+		min.config({theta: -6 * m});
+		hr.config({theta: -30 * h});
+	}
+
+	svg.frameRate = 20;
+	return svg.play();
+}
+
+$(() => {
+	clock("#Clock");
+	aspect();
+});
+
+</script>
+</head>
+<body>
+<p><svg id="Clock" style="width:100%"></svg></p>
+</body>
+</html>
