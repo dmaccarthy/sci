@@ -383,43 +383,51 @@ function gcf(a, b) {
     return g;
 }
 
-function lcm(a, b) {
-    return Math.round(a / gcf(a, b) * b);
+const lcm = (a, b) =>  Math.round(a / gcf(a, b) * b);
+
+const quad = function(...args) {
+    // Return a quadratic function from coefficients, three points, or vertex and one point
+    if (args[0] instanceof Array) {
+        if (args.length > 2) { // [point, point, point]
+            let [x, y] = args[0];
+            let [x1, y1] = [args[1][0] - x, args[1][1] - y];
+            let [x2, y2] = [args[2][0] - x, args[2][1] - y];
+            let det = x1 * x2 * (x1 - x2);
+            let a = (x2 * y1 - x1 * y2) / det;
+            let b = (y2 * x1 * x1 - y1 * x2 * x2) / det;
+            return t => a * sq(t - x) + b * (t - x) + y;
+
+        }
+        else { // [vertex, point]
+            let [vx, vy] = args[0];
+            let [x, y] = args[1];
+            let a = (y - vy) / sq(x - vx);
+            return x => a * sq(x - vx) + vy;
+        }
+    }
+    else { // [a, b, c]
+        let [a, b, c] = args;
+        return x => c + x * (b + a * x);
+    }
 }
 
-const quad = function(p2, p1, p0) {
-    // Quadratic function through three points
-    p0 = p0 == null ? new RArray(0, 0) : new RArray(...p0);
-    let [x1, y1] = new RArray(...p1).minus(p0);
-    let [x2, y2] = new RArray(...p2).minus(p0);
-    let a = (x2 * y1 - x1 * y2) / (x2 * sq(x1) - x1 * sq(x2));
-    return quad.vp(p0.plus(quad.vertex(a, y1 / x1 - a * x1, 0)), p0);
-}
-
-quad.zero = (a, b, c) => {
-    // Zeroes of the quadratic function
-    let d = b * b - 4 * a *c;
-    a *= 2;
-    return d < 0 ? [] : (d > 0 ? [(-b - root(d)) / a, (-b + root(d)) / a] : [-b / a]);
-}
-
-quad.vertex = (a, b, c) => {
-    // Vertex of the quadratic function
-    let x0 = -b / (2 * a);
-    return new RArray(x0, (a * x0 + b) * x0 + c);
-},
-
-quad.abc = (a, b, c) => {
-    // Quadratic function from three coefficients
-    return {a: a, b: b, c: c, vertex: quad.vertex(a, b, c), zero: quad.zero(a, b, c), fn: x => (a * x + b) * x + c};
-}
-
-quad.vp = (v, p) => {
-    // Quadratic function from a vertex and one other point
-    let dp = new RArray(...p).minus(v);
-    let a = dp[1] / sq(dp[0]);
-    let [x0, y0] = v;
-    let b = -2 * a * x0;
-    let c = a * sq(x0) + y0;
-    return {a: a, b: b, c: c, vertex: new RArray(...v), zero: quad.zero(a, b, c), fn: x => a * sq(x - x0) + y0};
+quad.info = function(a, b, c) {
+    // Find the coefficients, vertex, and zeroes of a quadratic function
+    let f;
+    if (b == null) {
+        f = a;
+        c = f(0);
+        b = (f(1) - f(-1)) / 2;
+        a = f(1) - b - c;
+    }
+    else f = quad(a, b, c);
+    let d = b * b - 4 * a * c;
+    let z = [];
+    if (d >= 0) {
+        d = Math.sqrt(d);
+        z.push((-b + d) / (2 * a));
+        if (d > 0) z.push((-b - d) / (2 * a));
+    }
+    let v = -b / (2 * a);
+    return {fn: f, a: a, b: b, c: c, zero: z, vertex: new RArray(v, f(v))};
 }
