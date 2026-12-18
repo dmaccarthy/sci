@@ -17,7 +17,7 @@ _({page: "kin", icon: "train", title: "One-Dimensional Motion", data: {cal: fals
 _({page: "vec2d", icon: "soccer", title: "Two-Dimensional Motion", data: {cal: false}});
 // _({page: "dyn", icon: "rocket", title: "Newton’s Laws", data: {cal: false}});
 // _({page: "grav", icon: "earth", title: "Gravitation", data: {cal: false}});
-// _({page: "energy", icon: "archer.webp", title: "Energy & Work", data: {cal: false}});
+// _({page: "energy", icon: "archer", title: "Energy & Work", data: {cal: false}});
 // _({page: "circ", icon: "midway", title: "Circular & Planetary Motion", data: {cal: false}});
 // _({page: "shm", icon: "crane", title: "Simple Harmonic Motion", data: {cal: false}});
 // _({page: "wave", icon: "speaker", title: "Mechanical Waves, data: {cal: false}"});
@@ -83,7 +83,7 @@ _({page: "da", title: "Data Analysis Review"});
 _ = d => home.item("p20/energy", d);
 _({page: "mech", title: ""});
 _({page: "cons", title: ""});
-_({page: "sys", title: ""});
+_({page: "sys", title: "Non-Isolated Systems"});
 _({page: "work", title: ""});
 _({page: "we", title: ""});
 _({page: "work2d", title: ""});
