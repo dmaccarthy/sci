@@ -6,7 +6,7 @@ uam: sel => {
     let g = svg.group("sans", 18);
     g.text("Time / s", [4, "-44", "b"]);
     g.text("Position / m", ["-32", 6, "b"], 90);
-    svg.locus(quad([5, 11], [8, 7]).fn).css("none", "#0065fe@2");
+    svg.locus(quad([5, 11], [0, 0])).css("none", "#0065fe@2");
 },
 
 ticker: sel => {

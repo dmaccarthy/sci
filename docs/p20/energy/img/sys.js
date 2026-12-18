@@ -1,4 +1,37 @@
-SVG2.cache("p20/energy/img/sys.js", {
+scripts.cache["p20/energy/img/sys"] = {
+
+loop: sel => {
+    let svg = new SVG2(sel, {lrbt: [-1, 31, -1, 16], scale: 14, margin: [4, 0, 0, 6]});
+
+    // Ground
+    css(svg.line([-1, 0], [31, 0]), "black@2");
+
+    // Track
+    let track = svg.group("none", "black@1");
+    track.circle(3, [20, 4]);
+    track.line([-1, 15], [1, 15]);
+    track.line([30, 3], [31, 3]);
+    let p = [6.5, 7.5];
+    track.locus(quad([1, 15], p), [1, p[0]]);
+    track.locus(quad([12, 0], p), [p[0], 12]);
+    let x = 20.6;
+    let y = 4 - root(9 - sq(x - 20))
+    track.locus(quad([12, 0], [x, y]), [12, x]);
+    track.locus(quad([20, 1], [25, 2]), [20, 25]);
+    track.locus(quad([30, 3], [25, 2]), [25, 30]);
+
+    // Labelled points
+    let g = svg.group("#0065fe", "black@1");
+    let pts = [[12, 0], [20, 7], [30, 3]];
+    for (let p of pts) g.circle("3", p);
+    svg.plot(pts, null, "ABC").shift_by([0, 0.7]).css("serif", 20, "black", "none@");
+
+    // Car
+    let car = svg.group("white", "black@1").shift_by([0, 15]);
+    car.rect(["28", "12"], [0, "10"]);
+    car.circle("4", ["-8", "4"]);
+    car.circle("4", ["8", "4"]);
+},
 
 archer: (sel) => {
     let svg = new SVG2(sel, {scale: 64, grid: 0, lrbt: [-1, 7, -0.1, 2.1]});
@@ -142,4 +175,4 @@ Q5: (sel, W) => {
     return svg;
 },
 
-});
+};
