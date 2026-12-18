@@ -911,7 +911,7 @@ plot(points, size, args, theta) {
         if (args instanceof Function) args(gi, i);
         else if (args && !str) gi.image(args, size);
         else if (arr) {
-            if (str) gi.text(args[i]);
+            if (str) gi.text(args[i], [0, 0, "b"]);
             else gi.rect(size);
         }
         else gi.circle(size);
@@ -1974,7 +1974,7 @@ SVG2.eq = {Ek: "E_k", Eg: "E_g"}
 function calendar_icon(n, bg) {
     if (!n) n = new Date().getDate();
     let css = SVG2.style;
-    let svg = SVG2.create({scale: 64, lrbt: [-1, 1, -1, 1]});
+    let svg = SVG2.create({scale: 64, margin: 6, lrbt: [-1, 1, -1, 1]});
     if (bg) css(svg.rect([2, 2]), bg);
     css(svg.rect([2, 0.4], [0, 0.8]), "#0065fe", "none@");
     css(svg.poly([[-1 , 1], [-1, -1], [1, -1], [1, 1]]), "#0065fe@8", "none");
