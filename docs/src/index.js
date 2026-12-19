@@ -612,6 +612,7 @@ page.video = s => {
 page.metrics = () => {
     clearTimeout(page.metrics.timeout);
     let h = $("#Top").height();
+    console.log(h, page.metrics.timeout);
     $("body").css("margin-top", `${h + 24}px`);
     svg_aspect();
     scroll_mjax();
