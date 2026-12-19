@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="192" viewBox="0 0 540 192" style="font-size: 20px">
+	<line x1="0" y1="32" x2="540" y2="32" style="stroke: black; stroke-width: 1px"></line>
+	<line x1="0" y1="96" x2="540" y2="96" style="stroke: black; stroke-width: 1px"></line>
+	<line x1="0" y1="160" x2="540" y2="160" style="stroke: black; stroke-width: 1px"></line>
+	<text style="dominant-baseline: mathematical" x="5" y="32">mathematical-Mj</text>
+	<text style="dominant-baseline: middle" x="205" y="32">middle-Mj</text>
+	<text style="dominant-baseline: alphabetic" x="405" y="32">alphabetic-Mj</text>
+	<text style="dominant-baseline: text-bottom" x="5" y="96">text-bottom-Mj</text>
+	<text style="dominant-baseline: ideographic" x="205" y="96">ideographic-Mj</text>
+	<text style="dominant-baseline: central" x="405" y="96">central-Mj</text>
+	<text style="dominant-baseline: auto" x="5" y="160">auto-Mj</text>
+	<text style="dominant-baseline: hanging" x="205" y="160">hanging-Mj</text>
+	<text style="dominant-baseline: text-top" x="405" y="160">text-top-Mj</text>
+</svg>
